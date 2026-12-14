@@ -1,0 +1,6 @@
+vendor/
+icons/
+_site/
+node_modules/
+package/
+*.tgz

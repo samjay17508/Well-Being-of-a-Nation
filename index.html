@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Well-Being of a Nation</title>
+<meta name="description" content="How households are doing: monthly cost-of-living, jobs and housing readings for Canada and the US, and Canada’s 35-year record.">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Well-Being">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Well-Being of a Nation</h1>
+      <p class="updated" id="updated">Loading…</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-pulse" aria-controls="view-pulse" aria-selected="true" data-view="pulse">Monthly pulse</button>
+      <button role="tab" id="tab-long" aria-controls="view-long" aria-selected="false" data-view="long">Long view</button>
+      <button role="tab" id="tab-about" aria-controls="view-about" aria-selected="false" data-view="about">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view" id="view-pulse" role="tabpanel" aria-labelledby="tab-pulse">
+      <div class="chips" id="country-chips" role="group" aria-label="Countries shown"></div>
+
+      <div class="summary" id="summary"></div>
+
+      <h2 class="section-h">Real pay</h2>
+      <p class="note">12-month wage growth minus 12-month inflation. Below zero, paycheques buy less than a year ago.</p>
+      <div class="cards" id="realpay"></div>
+
+      <h2 class="section-h">What a new buyer pays each month</h2>
+      <p class="note">Principal and interest with 20% down at the mortgage rate shown below. Canada: 25 years, compounded semi-annually. US: 30 years, compounded monthly.</p>
+      <div class="cards" id="payment"></div>
+
+      <div id="indicators"></div>
+    </section>
+
+    <section class="view" id="view-long" role="tabpanel" aria-labelledby="tab-long" hidden>
+      <h2 class="section-h first">Canada, 1990 versus 2025</h2>
+      <p class="note">The median household. 2025 is a partial year: January–August actuals, the rest estimated.</p>
+      <div class="tiles" id="tiles"></div>
+
+      <h2 class="section-h">Explore 35 years</h2>
+      <div class="controls">
+        <label for="lr-metric">Measure</label>
+        <select id="lr-metric">
+          <option value="real_income">Real median household income</option>
+          <option value="home_income_ratio">Home price ÷ income</option>
+          <option value="years_to_save">Years to save a 20% down payment</option>
+          <option value="shares">Housing share of take-home pay</option>
+          <option value="disc">Money left each month</option>
+          <option value="debt_gdp">Government debt, % of GDP</option>
+          <option value="unemp">Unemployment rate</option>
+          <option value="life_exp">Life expectancy</option>
+          <option value="happiness">Happiness score</option>
+        </select>
+      </div>
+      <p class="note" id="lr-desc"></p>
+      <div class="legend" id="lr-legend"></div>
+      <div class="chart" id="lr-chart"></div>
+
+      <h2 class="section-h">Six eras (shaded on the chart)</h2>
+      <div class="eras">
+        <div class="era"><b>1990–96 · Recession and debt crisis</b><span>13% rates, 11% unemployment, the 1995 austerity budget</span></div>
+        <div class="era"><b>1997–2007 · The surplus decade</b><span>Eleven surpluses; homes at 2.5–4.5× income</span></div>
+        <div class="era"><b>2008–15 · Cheap money</b><span>Near-zero rates after the financial crisis</span></div>
+        <div class="era"><b>2016–19 · Cooling attempts</b><span>Foreign-buyer taxes and the B-20 stress test</span></div>
+        <div class="era"><b>2020–23 · Surge, then shock</b><span>Pandemic price boom, then ten rate hikes to 5%</span></div>
+        <div class="era"><b>2024–25 · Easing and tariffs</b><span>Rate cuts, US tariffs, rising unemployment</span></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="section-h first">How the numbers update</h2>
+      <p>Figures marked <span class="badge auto">Auto</span> are pulled from the official publishers every weekday afternoon: Statistics Canada, the Bank of Canada, and US figures from the Bureau of Labor Statistics, the Federal Reserve, Freddie Mac and the University of Michigan (through the St. Louis Fed’s FRED service).</p>
+      <p>Figures marked <span class="badge manual">By hand</span> have no free official feed (home prices, rents, Canadian consumer confidence) and are updated after each release.</p>
+      <p>Each figure links to its source.</p>
+      <div id="status"></div>
+
+      <h2 class="section-h">Reading the measures</h2>
+      <ul class="plain">
+        <li>Green changes are better for households, red are worse. A rate hike counts as worse because it raises borrowing costs.</li>
+        <li>Canada’s home price is CREA’s national average; the US figure is NAR’s median. Averages run higher than medians.</li>
+        <li>Canada’s mortgage rate is the big banks’ posted 5-year rate, which is usually above what borrowers negotiate.</li>
+        <li>Consumer confidence uses a different scale in each country, so compare each country with its own past.</li>
+        <li>US 12-month inflation for October 2026 was never published: October 2025 prices weren’t collected during the government shutdown.</li>
+      </ul>
+
+      <h2 class="section-h">Install</h2>
+      <p><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.<br><b>Android:</b> open the browser menu and tap “Install app”.<br><b>Mac:</b> in Chrome or Edge, click the install icon in the address bar; in Safari, choose File › Add to Dock.</p>
+    </section>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
