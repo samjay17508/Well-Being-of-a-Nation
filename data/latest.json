@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T03:53:55.252Z",
+ "generated": "2026-12-14T03:56:17.265Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -123,18 +123,120 @@
    "groceries": {
     "label": "Grocery inflation (12-month)",
     "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
     "value": 2,
     "display": null,
-    "unit": "%",
     "period": "Oct 2026",
+    "date": "2026-10-01",
     "prior_value": 1.7,
     "prior_period": "Sep 2026",
     "yoy_pct": null,
-    "better": "down",
-    "source": "Statistics Canada CPI (food from stores)",
-    "source_url": "https://thehub.ca/2026/11/17/canadas-inflation-rate-holds-at-3-1-in-october-as-gasoline-prices-soar/",
-    "history": [],
-    "mode": "seed"
+    "source": "Statistics Canada CPI, food purchased from stores",
+    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "history": [
+     {
+      "date": "2024-10-01",
+      "value": 2.7
+     },
+     {
+      "date": "2024-11-01",
+      "value": 2.6
+     },
+     {
+      "date": "2024-12-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-01-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-02-01",
+      "value": 2.8
+     },
+     {
+      "date": "2025-03-01",
+      "value": 3.2
+     },
+     {
+      "date": "2025-04-01",
+      "value": 3.8
+     },
+     {
+      "date": "2025-05-01",
+      "value": 3.3
+     },
+     {
+      "date": "2025-06-01",
+      "value": 2.8
+     },
+     {
+      "date": "2025-07-01",
+      "value": 3.4
+     },
+     {
+      "date": "2025-08-01",
+      "value": 3.5
+     },
+     {
+      "date": "2025-09-01",
+      "value": 4
+     },
+     {
+      "date": "2025-10-01",
+      "value": 3.4
+     },
+     {
+      "date": "2025-11-01",
+      "value": 4.7
+     },
+     {
+      "date": "2025-12-01",
+      "value": 5
+     },
+     {
+      "date": "2026-01-01",
+      "value": 4.8
+     },
+     {
+      "date": "2026-02-01",
+      "value": 4.1
+     },
+     {
+      "date": "2026-03-01",
+      "value": 4.4
+     },
+     {
+      "date": "2026-04-01",
+      "value": 3.8
+     },
+     {
+      "date": "2026-05-01",
+      "value": 4.3
+     },
+     {
+      "date": "2026-06-01",
+      "value": 3.9
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3.1
+     },
+     {
+      "date": "2026-08-01",
+      "value": 2.8
+     },
+     {
+      "date": "2026-09-01",
+      "value": 1.7
+     },
+     {
+      "date": "2026-10-01",
+      "value": 2
+     }
+    ],
+    "mode": "auto"
    },
    "shelter": {
     "label": "Shelter inflation (12-month)",
@@ -377,115 +479,115 @@
     "pillar": "Jobs and pay",
     "unit": "%",
     "better": "up",
-    "value": 5.1,
+    "value": 2.4,
     "display": null,
-    "period": "Dec 2022",
-    "date": "2022-12-01",
-    "prior_value": 5.6,
-    "prior_period": "Nov 2022",
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 2.2,
+    "prior_period": "Oct 2026",
     "yoy_pct": null,
     "source": "Statistics Canada Labour Force Survey (table 14-10-0063)",
     "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
     "history": [
      {
-      "date": "2020-12-01",
-      "value": 5.5
+      "date": "2024-11-01",
+      "value": 4.2
      },
      {
-      "date": "2021-01-01",
-      "value": 6.2
+      "date": "2024-12-01",
+      "value": 4
      },
      {
-      "date": "2021-02-01",
-      "value": 4.8
+      "date": "2025-01-01",
+      "value": 3.5
      },
      {
-      "date": "2021-03-01",
-      "value": 2.1
+      "date": "2025-02-01",
+      "value": 3.8
      },
      {
-      "date": "2021-04-01",
-      "value": -1.8
+      "date": "2025-03-01",
+      "value": 3.6
      },
      {
-      "date": "2021-05-01",
-      "value": -1.6
-     },
-     {
-      "date": "2021-06-01",
-      "value": -0.1
-     },
-     {
-      "date": "2021-07-01",
-      "value": 0.5
-     },
-     {
-      "date": "2021-08-01",
-      "value": 1.3
-     },
-     {
-      "date": "2021-09-01",
-      "value": 1.7
-     },
-     {
-      "date": "2021-10-01",
-      "value": 2
-     },
-     {
-      "date": "2021-11-01",
-      "value": 2.7
-     },
-     {
-      "date": "2021-12-01",
-      "value": 2.7
-     },
-     {
-      "date": "2022-01-01",
-      "value": 2.4
-     },
-     {
-      "date": "2022-02-01",
-      "value": 3.1
-     },
-     {
-      "date": "2022-03-01",
+      "date": "2025-04-01",
       "value": 3.4
      },
      {
-      "date": "2022-04-01",
+      "date": "2025-05-01",
+      "value": 3.4
+     },
+     {
+      "date": "2025-06-01",
+      "value": 3.2
+     },
+     {
+      "date": "2025-07-01",
       "value": 3.3
      },
      {
-      "date": "2022-05-01",
+      "date": "2025-08-01",
+      "value": 3.2
+     },
+     {
+      "date": "2025-09-01",
+      "value": 3.3
+     },
+     {
+      "date": "2025-10-01",
+      "value": 3.5
+     },
+     {
+      "date": "2025-11-01",
+      "value": 3.6
+     },
+     {
+      "date": "2025-12-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-01-01",
+      "value": 3.3
+     },
+     {
+      "date": "2026-02-01",
       "value": 3.9
      },
      {
-      "date": "2022-06-01",
-      "value": 5.2
+      "date": "2026-03-01",
+      "value": 4.7
      },
      {
-      "date": "2022-07-01",
-      "value": 5.2
+      "date": "2026-04-01",
+      "value": 4.5
      },
      {
-      "date": "2022-08-01",
-      "value": 5.4
+      "date": "2026-05-01",
+      "value": 3
      },
      {
-      "date": "2022-09-01",
-      "value": 5.2
+      "date": "2026-06-01",
+      "value": 3.3
      },
      {
-      "date": "2022-10-01",
-      "value": 5.6
+      "date": "2026-07-01",
+      "value": 2.8
      },
      {
-      "date": "2022-11-01",
-      "value": 5.6
+      "date": "2026-08-01",
+      "value": 2
      },
      {
-      "date": "2022-12-01",
-      "value": 5.1
+      "date": "2026-09-01",
+      "value": 2.3
+     },
+     {
+      "date": "2026-10-01",
+      "value": 2.2
+     },
+     {
+      "date": "2026-11-01",
+      "value": 2.4
      }
     ],
     "mode": "auto"
