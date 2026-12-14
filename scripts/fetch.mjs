@@ -109,6 +109,9 @@ function build(cfg, raw) {
   let series = cfg.transform === 'yoy' ? yoySeries(raw.points) : raw.points;
   if (!series.length) throw new Error('no usable observations');
   const last = series[series.length - 1];
+  const ageDays = (Date.now() - Date.parse(last.date + 'T00:00:00Z')) / 864e5;
+  const maxAge = daily ? 45 : 150;
+  if (ageDays > maxAge) throw new Error(`newest figure is from ${last.date}; the series may be discontinued`);
   let prior;
   let since = null;
   if (cfg.stepwise) {

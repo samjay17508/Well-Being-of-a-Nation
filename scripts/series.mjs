@@ -4,6 +4,9 @@
 // fails, the app keeps the last good value and lists the problem in
 // data/status.json, so a wrong code can never put a wrong number on screen.
 //
+// A series whose newest figure is too old (more than ~5 months for monthly
+// data, 6 weeks for daily or weekly data) is treated as discontinued.
+//
 // transform:
 //   yoy   – 12-month % change of an index or level (inflation, wage growth)
 //   level – the latest value as published (rates, unemployment, sentiment)
@@ -18,7 +21,7 @@ export const SERIES = {
       source_url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401',
     },
     groceries: {
-      provider: 'statcan', vector: 41690974, transform: 'yoy',
+      provider: 'statcan', vector: 41690975, transform: 'yoy',
       expect: ['food purchased from stores'],
       label: 'Grocery inflation (12-month)', pillar: 'Cost of living', unit: '%', better: 'down',
       source: 'Statistics Canada CPI, food purchased from stores',
@@ -39,8 +42,8 @@ export const SERIES = {
       source_url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701',
     },
     wages: {
-      provider: 'statcan', vector: 103451670, transform: 'yoy',
-      expect: ['average hourly wage'],
+      provider: 'statcan', vector: 2132579, transform: 'yoy',
+      expect: ['average hourly wage rate', 'total employees, all industries'],
       label: 'Average hourly wage growth (12-month)', pillar: 'Jobs and pay', unit: '%', better: 'up',
       source: 'Statistics Canada Labour Force Survey (table 14-10-0063)',
       source_url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301',
