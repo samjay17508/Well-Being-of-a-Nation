@@ -1,0 +1,28 @@
+{
+ "generated": "2026-12-14T03:53:55.252Z",
+ "ok": [
+  "Canada/cpi",
+  "Canada/shelter",
+  "Canada/unemp",
+  "Canada/wages",
+  "Canada/policy",
+  "Canada/mortgage",
+  "USA/cpi",
+  "USA/groceries",
+  "USA/shelter",
+  "USA/unemp",
+  "USA/wages",
+  "USA/policy",
+  "USA/mortgage",
+  "USA/confidence"
+ ],
+ "kept": [
+  "Canada/groceries"
+ ],
+ "problems": [
+  {
+   "indicator": "Canada/groceries",
+   "error": "title check failed: got \"Canada;Food\", expected words [\"food purchased from stores\"]"
+  }
+ ]
+}

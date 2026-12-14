@@ -1,1 +1,1685 @@
-{"generated":"2026-11-23T00:00:00Z","countries":{"Canada":{"cpi":{"label":"Headline inflation (12-month)","pillar":"Cost of living","value":3.1,"display":null,"unit":"%","period":"Oct 2026","prior_value":3.1,"prior_period":"Sep 2026","yoy_pct":null,"better":"down","source":"Statistics Canada CPI","source_url":"https://thehub.ca/2026/11/17/canadas-inflation-rate-holds-at-3-1-in-october-as-gasoline-prices-soar/","history":[],"mode":"seed"},"groceries":{"label":"Grocery inflation (12-month)","pillar":"Cost of living","value":2.0,"display":null,"unit":"%","period":"Oct 2026","prior_value":1.7,"prior_period":"Sep 2026","yoy_pct":null,"better":"down","source":"Statistics Canada CPI (food from stores)","source_url":"https://thehub.ca/2026/11/17/canadas-inflation-rate-holds-at-3-1-in-october-as-gasoline-prices-soar/","history":[],"mode":"seed"},"shelter":{"label":"Shelter inflation (12-month)","pillar":"Cost of living","value":1.8,"display":null,"unit":"%","period":"Sep 2026","prior_value":1.5,"prior_period":"Aug 2026","yoy_pct":null,"better":"down","source":"Statistics Canada CPI (shelter)","source_url":"https://thehub.ca/2026/10/19/gasoline-surge-lifts-canadian-inflation-to-3-1-percent-as-grocery-and-shelter-prices-cool/","history":[],"mode":"seed"},"unemp":{"label":"Unemployment rate","pillar":"Jobs and pay","value":6.7,"display":null,"unit":"%","period":"Oct 2026","prior_value":6.5,"prior_period":"Sep 2026","yoy_pct":null,"better":"down","source":"Statistics Canada Labour Force Survey","source_url":"https://www150.statcan.gc.ca/daily-quotidien/261106/dq261106a-eng.htm","history":[],"mode":"seed"},"wages":{"label":"Average hourly wage growth (12-month)","pillar":"Jobs and pay","value":2.2,"display":null,"unit":"%","period":"Oct 2026","prior_value":null,"prior_period":null,"yoy_pct":null,"better":"up","source":"Statistics Canada Labour Force Survey","source_url":"https://www150.statcan.gc.ca/daily-quotidien/261106/dq261106a-eng.htm","history":[],"mode":"seed"},"policy":{"label":"Central bank policy rate","pillar":"Housing and rates","value":2.5,"display":null,"unit":"%","period":"Oct 28 2026","prior_value":2.25,"prior_period":"Before Oct 28","yoy_pct":null,"better":"down","source":"Bank of Canada","source_url":"https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/","history":[],"mode":"seed"},"mortgage":{"label":"Typical 5-year fixed mortgage rate","pillar":"Housing and rates","value":5.18,"display":null,"unit":"%","period":"Nov 10 2026","prior_value":null,"prior_period":null,"yoy_pct":null,"better":"down","source":"nesto (Big 6 bank average)","source_url":"https://www.nesto.ca/mortgage-rates/fixed/5-year/","history":[],"mode":"seed"},"home_price":{"label":"Average home price","pillar":"Housing and rates","value":678584.0,"display":null,"unit":"$","period":"Oct 2026","prior_value":null,"prior_period":null,"yoy_pct":-1.6,"better":"down","source":"CREA","source_url":"https://www.cp24.com/news/money/2026/11/17/october-home-sales-down-106-from-a-year-ago-but-edge-up-from-september-crea/","history":[],"mode":"seed"},"rent":{"label":"Average asking rent (all units)","pillar":"Housing and rates","value":2036.0,"display":null,"unit":"$","period":"Oct 2026","prior_value":null,"prior_period":null,"yoy_pct":-3.2,"better":"down","source":"Rentals.ca / Urbanation","source_url":"https://www.cp24.com/news/money/2026/11/05/average-asking-rents-fall-32-in-october-but-prices-rising-in-toronto-vancouver/","history":[],"mode":"seed"},"confidence":{"label":"Consumer confidence (Bloomberg Nanos 0–100)","pillar":"Mood","value":51.68,"display":null,"unit":"index","period":"Week to Oct 16 2026","prior_value":49.86,"prior_period":"4 weeks earlier","yoy_pct":null,"better":"up","source":"Bloomberg Nanos","source_url":"https://www.wealthprofessional.ca/news/industry-news/canadian-consumer-confidence-edges-up-but-caution-lingers-in-october/393814","history":[],"mode":"seed"}},"USA":{"cpi":{"label":"Headline inflation (12-month)","pillar":"Cost of living","value":3.7,"display":null,"unit":"%","period":"Sep 2026","prior_value":3.4,"prior_period":"Aug 2026","yoy_pct":null,"better":"down","source":"BLS CPI","source_url":"https://www.bls.gov/news.release/archives/cpi_10142026.htm","history":[],"mode":"seed"},"groceries":{"label":"Grocery inflation (12-month)","pillar":"Cost of living","value":1.8,"display":null,"unit":"%","period":"Sep 2026","prior_value":null,"prior_period":null,"yoy_pct":null,"better":"down","source":"BLS CPI (food at home)","source_url":"https://www.bls.gov/news.release/archives/cpi_10142026.htm","history":[],"mode":"seed"},"shelter":{"label":"Shelter inflation (12-month)","pillar":"Cost of living","value":3.2,"display":null,"unit":"%","period":"Sep 2026","prior_value":null,"prior_period":null,"yoy_pct":null,"better":"down","source":"BLS CPI (shelter)","source_url":"https://www.bls.gov/news.release/archives/cpi_10142026.htm","history":[],"mode":"seed"},"unemp":{"label":"Unemployment rate","pillar":"Jobs and pay","value":4.1,"display":null,"unit":"%","period":"Oct 2026","prior_value":4.2,"prior_period":"Sep 2026","yoy_pct":null,"better":"down","source":"BLS Employment Situation","source_url":"https://www.opb.org/article/2026/11/06/us-continues-to-generate-jobs-yet-inflation-is-eroding-the-spending-power-of-millions-of-americans/","history":[],"mode":"seed"},"wages":{"label":"Average hourly wage growth (12-month)","pillar":"Jobs and pay","value":3.1,"display":null,"unit":"%","period":"Oct 2026","prior_value":3.0,"prior_period":"Sep 2026","yoy_pct":null,"better":"up","source":"BLS Employment Situation","source_url":"https://www.opb.org/article/2026/11/06/us-continues-to-generate-jobs-yet-inflation-is-eroding-the-spending-power-of-millions-of-americans/","history":[],"mode":"seed"},"policy":{"label":"Central bank policy rate","pillar":"Housing and rates","value":3.875,"display":"3.75–4.00%","unit":"%","period":"Oct 28 2026","prior_value":3.875,"prior_period":"Before Oct 28","yoy_pct":null,"better":"down","source":"Federal Reserve (target range midpoint)","source_url":"https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm","history":[],"mode":"seed"},"mortgage":{"label":"Typical 30-year fixed mortgage rate","pillar":"Housing and rates","value":7.28,"display":null,"unit":"%","period":"Week of Nov 19 2026","prior_value":7.11,"prior_period":"Week of Nov 12 2026","yoy_pct":null,"better":"down","source":"Freddie Mac PMMS","source_url":"https://www.freddiemac.com/pmms","history":[],"mode":"seed"},"home_price":{"label":"Median existing-home price","pillar":"Housing and rates","value":416700.0,"display":null,"unit":"$","period":"Oct 2026","prior_value":null,"prior_period":null,"yoy_pct":0.4,"better":"down","source":"National Association of Realtors","source_url":"https://mortgagenewsdaily.com/news/11132026-existing-home-sales-nar-inventory-prices-appr","history":[],"mode":"seed"},"rent":{"label":"Median rent (Apartment List)","pillar":"Housing and rates","value":1388.0,"display":null,"unit":"$","period":"Sep 2026","prior_value":null,"prior_period":null,"yoy_pct":-0.4,"better":"down","source":"Apartment List","source_url":"https://www.apartmentlist.com/rental-management/navigating-rental-landscape-oct-2026","history":[],"mode":"seed"},"confidence":{"label":"Consumer confidence (Conference Board 1985=100)","pillar":"Mood","value":91.7,"display":null,"unit":"index","period":"Oct 2026","prior_value":84.2,"prior_period":"Sep 2026","yoy_pct":null,"better":"up","source":"Conference Board","source_url":"https://www.wcax.com/2026/10/27/us-consumer-confidence-recovers-october-gas-prices-eased-bit/?outputType=amp","history":[],"mode":"seed"}}}}
+{
+ "generated": "2026-12-14T03:53:55.252Z",
+ "countries": {
+  "Canada": {
+   "cpi": {
+    "label": "Headline inflation (12-month)",
+    "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
+    "value": 3.1,
+    "display": null,
+    "period": "Oct 2026",
+    "date": "2026-10-01",
+    "prior_value": 3.1,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "Statistics Canada CPI (table 18-10-0004)",
+    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "history": [
+     {
+      "date": "2024-10-01",
+      "value": 2
+     },
+     {
+      "date": "2024-11-01",
+      "value": 1.9
+     },
+     {
+      "date": "2024-12-01",
+      "value": 1.8
+     },
+     {
+      "date": "2025-01-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-02-01",
+      "value": 2.6
+     },
+     {
+      "date": "2025-03-01",
+      "value": 2.3
+     },
+     {
+      "date": "2025-04-01",
+      "value": 1.7
+     },
+     {
+      "date": "2025-05-01",
+      "value": 1.7
+     },
+     {
+      "date": "2025-06-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-07-01",
+      "value": 1.7
+     },
+     {
+      "date": "2025-08-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-09-01",
+      "value": 2.4
+     },
+     {
+      "date": "2025-10-01",
+      "value": 2.2
+     },
+     {
+      "date": "2025-11-01",
+      "value": 2.2
+     },
+     {
+      "date": "2025-12-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-01-01",
+      "value": 2.3
+     },
+     {
+      "date": "2026-02-01",
+      "value": 1.8
+     },
+     {
+      "date": "2026-03-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-04-01",
+      "value": 2.8
+     },
+     {
+      "date": "2026-05-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-06-01",
+      "value": 2.8
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3
+     },
+     {
+      "date": "2026-09-01",
+      "value": 3.1
+     },
+     {
+      "date": "2026-10-01",
+      "value": 3.1
+     }
+    ],
+    "mode": "auto"
+   },
+   "groceries": {
+    "label": "Grocery inflation (12-month)",
+    "pillar": "Cost of living",
+    "value": 2,
+    "display": null,
+    "unit": "%",
+    "period": "Oct 2026",
+    "prior_value": 1.7,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "better": "down",
+    "source": "Statistics Canada CPI (food from stores)",
+    "source_url": "https://thehub.ca/2026/11/17/canadas-inflation-rate-holds-at-3-1-in-october-as-gasoline-prices-soar/",
+    "history": [],
+    "mode": "seed"
+   },
+   "shelter": {
+    "label": "Shelter inflation (12-month)",
+    "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
+    "value": 1.4,
+    "display": null,
+    "period": "Oct 2026",
+    "date": "2026-10-01",
+    "prior_value": 1.8,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "Statistics Canada CPI, shelter",
+    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "history": [
+     {
+      "date": "2024-10-01",
+      "value": 4.8
+     },
+     {
+      "date": "2024-11-01",
+      "value": 4.6
+     },
+     {
+      "date": "2024-12-01",
+      "value": 4.5
+     },
+     {
+      "date": "2025-01-01",
+      "value": 4.5
+     },
+     {
+      "date": "2025-02-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-03-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-04-01",
+      "value": 3.4
+     },
+     {
+      "date": "2025-05-01",
+      "value": 3
+     },
+     {
+      "date": "2025-06-01",
+      "value": 2.9
+     },
+     {
+      "date": "2025-07-01",
+      "value": 3
+     },
+     {
+      "date": "2025-08-01",
+      "value": 2.6
+     },
+     {
+      "date": "2025-09-01",
+      "value": 2.6
+     },
+     {
+      "date": "2025-10-01",
+      "value": 2.5
+     },
+     {
+      "date": "2025-11-01",
+      "value": 2.3
+     },
+     {
+      "date": "2025-12-01",
+      "value": 2.1
+     },
+     {
+      "date": "2026-01-01",
+      "value": 1.7
+     },
+     {
+      "date": "2026-02-01",
+      "value": 1.5
+     },
+     {
+      "date": "2026-03-01",
+      "value": 1.7
+     },
+     {
+      "date": "2026-04-01",
+      "value": 1.8
+     },
+     {
+      "date": "2026-05-01",
+      "value": 1.7
+     },
+     {
+      "date": "2026-06-01",
+      "value": 1.5
+     },
+     {
+      "date": "2026-07-01",
+      "value": 1.3
+     },
+     {
+      "date": "2026-08-01",
+      "value": 1.5
+     },
+     {
+      "date": "2026-09-01",
+      "value": 1.8
+     },
+     {
+      "date": "2026-10-01",
+      "value": 1.4
+     }
+    ],
+    "mode": "auto"
+   },
+   "unemp": {
+    "label": "Unemployment rate",
+    "pillar": "Jobs and pay",
+    "unit": "%",
+    "better": "down",
+    "value": 6.4,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 6.7,
+    "prior_period": "Oct 2026",
+    "yoy_pct": null,
+    "source": "Statistics Canada Labour Force Survey (table 14-10-0287)",
+    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+    "history": [
+     {
+      "date": "2024-11-01",
+      "value": 7
+     },
+     {
+      "date": "2024-12-01",
+      "value": 6.7
+     },
+     {
+      "date": "2025-01-01",
+      "value": 6.7
+     },
+     {
+      "date": "2025-02-01",
+      "value": 6.6
+     },
+     {
+      "date": "2025-03-01",
+      "value": 6.8
+     },
+     {
+      "date": "2025-04-01",
+      "value": 6.9
+     },
+     {
+      "date": "2025-05-01",
+      "value": 7
+     },
+     {
+      "date": "2025-06-01",
+      "value": 6.9
+     },
+     {
+      "date": "2025-07-01",
+      "value": 6.9
+     },
+     {
+      "date": "2025-08-01",
+      "value": 7.1
+     },
+     {
+      "date": "2025-09-01",
+      "value": 7.1
+     },
+     {
+      "date": "2025-10-01",
+      "value": 6.9
+     },
+     {
+      "date": "2025-11-01",
+      "value": 6.6
+     },
+     {
+      "date": "2025-12-01",
+      "value": 6.8
+     },
+     {
+      "date": "2026-01-01",
+      "value": 6.5
+     },
+     {
+      "date": "2026-02-01",
+      "value": 6.7
+     },
+     {
+      "date": "2026-03-01",
+      "value": 6.7
+     },
+     {
+      "date": "2026-04-01",
+      "value": 6.9
+     },
+     {
+      "date": "2026-05-01",
+      "value": 6.6
+     },
+     {
+      "date": "2026-06-01",
+      "value": 6.5
+     },
+     {
+      "date": "2026-07-01",
+      "value": 6.4
+     },
+     {
+      "date": "2026-08-01",
+      "value": 6.4
+     },
+     {
+      "date": "2026-09-01",
+      "value": 6.5
+     },
+     {
+      "date": "2026-10-01",
+      "value": 6.7
+     },
+     {
+      "date": "2026-11-01",
+      "value": 6.4
+     }
+    ],
+    "mode": "auto"
+   },
+   "wages": {
+    "label": "Average hourly wage growth (12-month)",
+    "pillar": "Jobs and pay",
+    "unit": "%",
+    "better": "up",
+    "value": 5.1,
+    "display": null,
+    "period": "Dec 2022",
+    "date": "2022-12-01",
+    "prior_value": 5.6,
+    "prior_period": "Nov 2022",
+    "yoy_pct": null,
+    "source": "Statistics Canada Labour Force Survey (table 14-10-0063)",
+    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006301",
+    "history": [
+     {
+      "date": "2020-12-01",
+      "value": 5.5
+     },
+     {
+      "date": "2021-01-01",
+      "value": 6.2
+     },
+     {
+      "date": "2021-02-01",
+      "value": 4.8
+     },
+     {
+      "date": "2021-03-01",
+      "value": 2.1
+     },
+     {
+      "date": "2021-04-01",
+      "value": -1.8
+     },
+     {
+      "date": "2021-05-01",
+      "value": -1.6
+     },
+     {
+      "date": "2021-06-01",
+      "value": -0.1
+     },
+     {
+      "date": "2021-07-01",
+      "value": 0.5
+     },
+     {
+      "date": "2021-08-01",
+      "value": 1.3
+     },
+     {
+      "date": "2021-09-01",
+      "value": 1.7
+     },
+     {
+      "date": "2021-10-01",
+      "value": 2
+     },
+     {
+      "date": "2021-11-01",
+      "value": 2.7
+     },
+     {
+      "date": "2021-12-01",
+      "value": 2.7
+     },
+     {
+      "date": "2022-01-01",
+      "value": 2.4
+     },
+     {
+      "date": "2022-02-01",
+      "value": 3.1
+     },
+     {
+      "date": "2022-03-01",
+      "value": 3.4
+     },
+     {
+      "date": "2022-04-01",
+      "value": 3.3
+     },
+     {
+      "date": "2022-05-01",
+      "value": 3.9
+     },
+     {
+      "date": "2022-06-01",
+      "value": 5.2
+     },
+     {
+      "date": "2022-07-01",
+      "value": 5.2
+     },
+     {
+      "date": "2022-08-01",
+      "value": 5.4
+     },
+     {
+      "date": "2022-09-01",
+      "value": 5.2
+     },
+     {
+      "date": "2022-10-01",
+      "value": 5.6
+     },
+     {
+      "date": "2022-11-01",
+      "value": 5.6
+     },
+     {
+      "date": "2022-12-01",
+      "value": 5.1
+     }
+    ],
+    "mode": "auto"
+   },
+   "policy": {
+    "label": "Central bank policy rate",
+    "pillar": "Housing and rates",
+    "unit": "%",
+    "better": "down",
+    "value": 2.75,
+    "display": null,
+    "period": "Since Dec 10, 2026",
+    "date": "2026-12-10",
+    "prior_value": 2.5,
+    "prior_period": "Dec 9, 2026",
+    "yoy_pct": null,
+    "source": "Bank of Canada target for the overnight rate",
+    "source_url": "https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/",
+    "history": [
+     {
+      "date": "2026-06-30",
+      "value": 2.25
+     },
+     {
+      "date": "2026-07-31",
+      "value": 2.25
+     },
+     {
+      "date": "2026-08-31",
+      "value": 2.25
+     },
+     {
+      "date": "2026-09-30",
+      "value": 2.25
+     },
+     {
+      "date": "2026-10-30",
+      "value": 2.5
+     },
+     {
+      "date": "2026-11-30",
+      "value": 2.5
+     },
+     {
+      "date": "2026-12-10",
+      "value": 2.75
+     }
+    ],
+    "mode": "auto"
+   },
+   "mortgage": {
+    "label": "Posted 5-year fixed mortgage rate",
+    "pillar": "Housing and rates",
+    "unit": "%",
+    "better": "down",
+    "value": 6.19,
+    "display": null,
+    "period": "Dec 9, 2026",
+    "date": "2026-12-09",
+    "prior_value": 6.19,
+    "prior_period": "Dec 2, 2026",
+    "yoy_pct": null,
+    "source": "Bank of Canada, chartered bank posted 5-year conventional mortgage rate",
+    "source_url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
+    "history": [
+     {
+      "date": "2024-12-25",
+      "value": 6.49
+     },
+     {
+      "date": "2025-01-29",
+      "value": 6.49
+     },
+     {
+      "date": "2025-02-26",
+      "value": 6.49
+     },
+     {
+      "date": "2025-03-26",
+      "value": 6.49
+     },
+     {
+      "date": "2025-04-30",
+      "value": 6.49
+     },
+     {
+      "date": "2025-05-28",
+      "value": 6.09
+     },
+     {
+      "date": "2025-06-25",
+      "value": 6.09
+     },
+     {
+      "date": "2025-07-30",
+      "value": 6.09
+     },
+     {
+      "date": "2025-08-27",
+      "value": 6.09
+     },
+     {
+      "date": "2025-09-24",
+      "value": 6.09
+     },
+     {
+      "date": "2025-10-29",
+      "value": 6.09
+     },
+     {
+      "date": "2025-11-26",
+      "value": 6.09
+     },
+     {
+      "date": "2025-12-31",
+      "value": 6.09
+     },
+     {
+      "date": "2026-01-28",
+      "value": 6.09
+     },
+     {
+      "date": "2026-02-25",
+      "value": 6.09
+     },
+     {
+      "date": "2026-03-25",
+      "value": 6.09
+     },
+     {
+      "date": "2026-04-29",
+      "value": 6.09
+     },
+     {
+      "date": "2026-05-27",
+      "value": 6.09
+     },
+     {
+      "date": "2026-06-24",
+      "value": 6.09
+     },
+     {
+      "date": "2026-07-29",
+      "value": 6.09
+     },
+     {
+      "date": "2026-08-26",
+      "value": 6.09
+     },
+     {
+      "date": "2026-09-30",
+      "value": 6.09
+     },
+     {
+      "date": "2026-10-28",
+      "value": 6.19
+     },
+     {
+      "date": "2026-11-25",
+      "value": 6.19
+     },
+     {
+      "date": "2026-12-09",
+      "value": 6.19
+     }
+    ],
+    "mode": "auto"
+   },
+   "home_price": {
+    "label": "Average home price",
+    "pillar": "Housing and rates",
+    "value": 678584,
+    "display": null,
+    "unit": "$",
+    "period": "Oct 2026",
+    "prior_value": null,
+    "prior_period": null,
+    "yoy_pct": -1.6,
+    "better": "down",
+    "source": "CREA",
+    "source_url": "https://www.cp24.com/news/money/2026/11/17/october-home-sales-down-106-from-a-year-ago-but-edge-up-from-september-crea/",
+    "history": [],
+    "mode": "manual"
+   },
+   "rent": {
+    "label": "Average asking rent (all units)",
+    "pillar": "Housing and rates",
+    "value": 2036,
+    "display": null,
+    "unit": "$",
+    "period": "Oct 2026",
+    "prior_value": null,
+    "prior_period": null,
+    "yoy_pct": -3.2,
+    "better": "down",
+    "source": "Rentals.ca / Urbanation",
+    "source_url": "https://www.cp24.com/news/money/2026/11/05/average-asking-rents-fall-32-in-october-but-prices-rising-in-toronto-vancouver/",
+    "history": [],
+    "mode": "manual"
+   },
+   "confidence": {
+    "label": "Consumer confidence (Bloomberg Nanos 0–100)",
+    "pillar": "Mood",
+    "value": 51.68,
+    "display": null,
+    "unit": "index",
+    "period": "Week to Oct 16 2026",
+    "prior_value": 49.86,
+    "prior_period": "4 weeks earlier",
+    "yoy_pct": null,
+    "better": "up",
+    "source": "Bloomberg Nanos",
+    "source_url": "https://www.wealthprofessional.ca/news/industry-news/canadian-consumer-confidence-edges-up-but-caution-lingers-in-october/393814",
+    "history": [],
+    "mode": "manual"
+   }
+  },
+  "USA": {
+   "cpi": {
+    "label": "Headline inflation (12-month)",
+    "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
+    "value": 3.7,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 3.7,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "BLS CPI-U all items (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+    "history": [
+     {
+      "date": "2024-09-01",
+      "value": 2.4
+     },
+     {
+      "date": "2024-10-01",
+      "value": 2.6
+     },
+     {
+      "date": "2024-11-01",
+      "value": 2.7
+     },
+     {
+      "date": "2024-12-01",
+      "value": 2.9
+     },
+     {
+      "date": "2025-01-01",
+      "value": 3
+     },
+     {
+      "date": "2025-02-01",
+      "value": 2.8
+     },
+     {
+      "date": "2025-03-01",
+      "value": 2.4
+     },
+     {
+      "date": "2025-04-01",
+      "value": 2.3
+     },
+     {
+      "date": "2025-05-01",
+      "value": 2.4
+     },
+     {
+      "date": "2025-06-01",
+      "value": 2.7
+     },
+     {
+      "date": "2025-07-01",
+      "value": 2.7
+     },
+     {
+      "date": "2025-08-01",
+      "value": 2.9
+     },
+     {
+      "date": "2025-09-01",
+      "value": 3
+     },
+     {
+      "date": "2025-11-01",
+      "value": 2.7
+     },
+     {
+      "date": "2025-12-01",
+      "value": 2.7
+     },
+     {
+      "date": "2026-01-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-02-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-03-01",
+      "value": 3.3
+     },
+     {
+      "date": "2026-04-01",
+      "value": 3.8
+     },
+     {
+      "date": "2026-05-01",
+      "value": 4.2
+     },
+     {
+      "date": "2026-06-01",
+      "value": 3.5
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-09-01",
+      "value": 3.7
+     },
+     {
+      "date": "2026-11-01",
+      "value": 3.7
+     }
+    ],
+    "mode": "auto"
+   },
+   "groceries": {
+    "label": "Grocery inflation (12-month)",
+    "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
+    "value": 3.1,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 1.8,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "BLS CPI-U food at home (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/CUUR0000SAF11",
+    "history": [
+     {
+      "date": "2024-09-01",
+      "value": 1.3
+     },
+     {
+      "date": "2024-10-01",
+      "value": 1.1
+     },
+     {
+      "date": "2024-11-01",
+      "value": 1.6
+     },
+     {
+      "date": "2024-12-01",
+      "value": 1.8
+     },
+     {
+      "date": "2025-01-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-02-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-03-01",
+      "value": 2.4
+     },
+     {
+      "date": "2025-04-01",
+      "value": 2
+     },
+     {
+      "date": "2025-05-01",
+      "value": 2.2
+     },
+     {
+      "date": "2025-06-01",
+      "value": 2.4
+     },
+     {
+      "date": "2025-07-01",
+      "value": 2.2
+     },
+     {
+      "date": "2025-08-01",
+      "value": 2.7
+     },
+     {
+      "date": "2025-09-01",
+      "value": 2.7
+     },
+     {
+      "date": "2025-11-01",
+      "value": 1.9
+     },
+     {
+      "date": "2025-12-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-01-01",
+      "value": 2.1
+     },
+     {
+      "date": "2026-02-01",
+      "value": 2.4
+     },
+     {
+      "date": "2026-03-01",
+      "value": 1.9
+     },
+     {
+      "date": "2026-04-01",
+      "value": 2.9
+     },
+     {
+      "date": "2026-05-01",
+      "value": 2.7
+     },
+     {
+      "date": "2026-06-01",
+      "value": 2.7
+     },
+     {
+      "date": "2026-07-01",
+      "value": 2.7
+     },
+     {
+      "date": "2026-08-01",
+      "value": 2.2
+     },
+     {
+      "date": "2026-09-01",
+      "value": 1.8
+     },
+     {
+      "date": "2026-11-01",
+      "value": 3.1
+     }
+    ],
+    "mode": "auto"
+   },
+   "shelter": {
+    "label": "Shelter inflation (12-month)",
+    "pillar": "Cost of living",
+    "unit": "%",
+    "better": "down",
+    "value": 3.7,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 3.2,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "BLS CPI-U shelter (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/CUUR0000SAH1",
+    "history": [
+     {
+      "date": "2024-09-01",
+      "value": 4.9
+     },
+     {
+      "date": "2024-10-01",
+      "value": 4.9
+     },
+     {
+      "date": "2024-11-01",
+      "value": 4.7
+     },
+     {
+      "date": "2024-12-01",
+      "value": 4.6
+     },
+     {
+      "date": "2025-01-01",
+      "value": 4.4
+     },
+     {
+      "date": "2025-02-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-03-01",
+      "value": 4
+     },
+     {
+      "date": "2025-04-01",
+      "value": 4
+     },
+     {
+      "date": "2025-05-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-06-01",
+      "value": 3.8
+     },
+     {
+      "date": "2025-07-01",
+      "value": 3.7
+     },
+     {
+      "date": "2025-08-01",
+      "value": 3.6
+     },
+     {
+      "date": "2025-09-01",
+      "value": 3.6
+     },
+     {
+      "date": "2025-11-01",
+      "value": 3
+     },
+     {
+      "date": "2025-12-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-01-01",
+      "value": 3
+     },
+     {
+      "date": "2026-02-01",
+      "value": 3
+     },
+     {
+      "date": "2026-03-01",
+      "value": 3
+     },
+     {
+      "date": "2026-04-01",
+      "value": 3.3
+     },
+     {
+      "date": "2026-05-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-06-01",
+      "value": 3.3
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3
+     },
+     {
+      "date": "2026-09-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-11-01",
+      "value": 3.7
+     }
+    ],
+    "mode": "auto"
+   },
+   "unemp": {
+    "label": "Unemployment rate",
+    "pillar": "Jobs and pay",
+    "unit": "%",
+    "better": "down",
+    "value": 4,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 4.1,
+    "prior_period": "Oct 2026",
+    "yoy_pct": null,
+    "source": "BLS Employment Situation (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+    "history": [
+     {
+      "date": "2024-10-01",
+      "value": 4.1
+     },
+     {
+      "date": "2024-11-01",
+      "value": 4.2
+     },
+     {
+      "date": "2024-12-01",
+      "value": 4.1
+     },
+     {
+      "date": "2025-01-01",
+      "value": 4
+     },
+     {
+      "date": "2025-02-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-03-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-04-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-05-01",
+      "value": 4.3
+     },
+     {
+      "date": "2025-06-01",
+      "value": 4.1
+     },
+     {
+      "date": "2025-07-01",
+      "value": 4.3
+     },
+     {
+      "date": "2025-08-01",
+      "value": 4.3
+     },
+     {
+      "date": "2025-09-01",
+      "value": 4.4
+     },
+     {
+      "date": "2025-11-01",
+      "value": 4.5
+     },
+     {
+      "date": "2025-12-01",
+      "value": 4.4
+     },
+     {
+      "date": "2026-01-01",
+      "value": 4.3
+     },
+     {
+      "date": "2026-02-01",
+      "value": 4.4
+     },
+     {
+      "date": "2026-03-01",
+      "value": 4.3
+     },
+     {
+      "date": "2026-04-01",
+      "value": 4.3
+     },
+     {
+      "date": "2026-05-01",
+      "value": 4.3
+     },
+     {
+      "date": "2026-06-01",
+      "value": 4.2
+     },
+     {
+      "date": "2026-07-01",
+      "value": 4.1
+     },
+     {
+      "date": "2026-08-01",
+      "value": 4.1
+     },
+     {
+      "date": "2026-09-01",
+      "value": 4.2
+     },
+     {
+      "date": "2026-10-01",
+      "value": 4.1
+     },
+     {
+      "date": "2026-11-01",
+      "value": 4
+     }
+    ],
+    "mode": "auto"
+   },
+   "wages": {
+    "label": "Average hourly wage growth (12-month)",
+    "pillar": "Jobs and pay",
+    "unit": "%",
+    "better": "up",
+    "value": 3,
+    "display": null,
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 3.2,
+    "prior_period": "Oct 2026",
+    "yoy_pct": null,
+    "source": "BLS average hourly earnings, private (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/CES0500000003",
+    "history": [
+     {
+      "date": "2024-11-01",
+      "value": 4.2
+     },
+     {
+      "date": "2024-12-01",
+      "value": 4.1
+     },
+     {
+      "date": "2025-01-01",
+      "value": 4
+     },
+     {
+      "date": "2025-02-01",
+      "value": 4.1
+     },
+     {
+      "date": "2025-03-01",
+      "value": 4.2
+     },
+     {
+      "date": "2025-04-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-05-01",
+      "value": 4
+     },
+     {
+      "date": "2025-06-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-07-01",
+      "value": 4
+     },
+     {
+      "date": "2025-08-01",
+      "value": 4
+     },
+     {
+      "date": "2025-09-01",
+      "value": 3.8
+     },
+     {
+      "date": "2025-10-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-11-01",
+      "value": 3.9
+     },
+     {
+      "date": "2025-12-01",
+      "value": 3.7
+     },
+     {
+      "date": "2026-01-01",
+      "value": 3.7
+     },
+     {
+      "date": "2026-02-01",
+      "value": 3.7
+     },
+     {
+      "date": "2026-03-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-04-01",
+      "value": 3.6
+     },
+     {
+      "date": "2026-05-01",
+      "value": 3.3
+     },
+     {
+      "date": "2026-06-01",
+      "value": 3.4
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3.1
+     },
+     {
+      "date": "2026-09-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-10-01",
+      "value": 3.2
+     },
+     {
+      "date": "2026-11-01",
+      "value": 3
+     }
+    ],
+    "mode": "auto"
+   },
+   "policy": {
+    "label": "Central bank policy rate",
+    "pillar": "Housing and rates",
+    "unit": "%",
+    "better": "down",
+    "value": 4.13,
+    "display": "4.00–4.25%",
+    "period": "Since Dec 10, 2026",
+    "date": "2026-12-10",
+    "prior_value": 3.88,
+    "prior_period": "Dec 9, 2026",
+    "yoy_pct": null,
+    "source": "Federal Reserve target range, midpoint (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
+    "history": [
+     {
+      "date": "2024-12-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-01-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-02-28",
+      "value": 4.38
+     },
+     {
+      "date": "2025-03-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-04-30",
+      "value": 4.38
+     },
+     {
+      "date": "2025-05-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-06-30",
+      "value": 4.38
+     },
+     {
+      "date": "2025-07-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-08-31",
+      "value": 4.38
+     },
+     {
+      "date": "2025-09-30",
+      "value": 4.13
+     },
+     {
+      "date": "2025-10-31",
+      "value": 3.88
+     },
+     {
+      "date": "2025-11-30",
+      "value": 3.88
+     },
+     {
+      "date": "2025-12-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-01-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-02-28",
+      "value": 3.63
+     },
+     {
+      "date": "2026-03-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-04-30",
+      "value": 3.63
+     },
+     {
+      "date": "2026-05-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-06-30",
+      "value": 3.63
+     },
+     {
+      "date": "2026-07-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-08-31",
+      "value": 3.63
+     },
+     {
+      "date": "2026-09-30",
+      "value": 3.88
+     },
+     {
+      "date": "2026-10-31",
+      "value": 3.88
+     },
+     {
+      "date": "2026-11-30",
+      "value": 3.88
+     },
+     {
+      "date": "2026-12-13",
+      "value": 4.13
+     }
+    ],
+    "mode": "auto"
+   },
+   "mortgage": {
+    "label": "Typical 30-year fixed mortgage rate",
+    "pillar": "Housing and rates",
+    "unit": "%",
+    "better": "down",
+    "value": 7.23,
+    "display": null,
+    "period": "Dec 10, 2026",
+    "date": "2026-12-10",
+    "prior_value": 7.21,
+    "prior_period": "Dec 3, 2026",
+    "yoy_pct": null,
+    "source": "Freddie Mac PMMS (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+    "history": [
+     {
+      "date": "2024-12-26",
+      "value": 6.85
+     },
+     {
+      "date": "2025-01-30",
+      "value": 6.95
+     },
+     {
+      "date": "2025-02-27",
+      "value": 6.76
+     },
+     {
+      "date": "2025-03-27",
+      "value": 6.65
+     },
+     {
+      "date": "2025-04-24",
+      "value": 6.81
+     },
+     {
+      "date": "2025-05-29",
+      "value": 6.89
+     },
+     {
+      "date": "2025-06-26",
+      "value": 6.77
+     },
+     {
+      "date": "2025-07-31",
+      "value": 6.72
+     },
+     {
+      "date": "2025-08-28",
+      "value": 6.56
+     },
+     {
+      "date": "2025-09-25",
+      "value": 6.3
+     },
+     {
+      "date": "2025-10-30",
+      "value": 6.17
+     },
+     {
+      "date": "2025-11-26",
+      "value": 6.23
+     },
+     {
+      "date": "2025-12-31",
+      "value": 6.15
+     },
+     {
+      "date": "2026-01-29",
+      "value": 6.1
+     },
+     {
+      "date": "2026-02-26",
+      "value": 5.98
+     },
+     {
+      "date": "2026-03-26",
+      "value": 6.38
+     },
+     {
+      "date": "2026-04-30",
+      "value": 6.3
+     },
+     {
+      "date": "2026-05-28",
+      "value": 6.53
+     },
+     {
+      "date": "2026-06-25",
+      "value": 6.49
+     },
+     {
+      "date": "2026-07-30",
+      "value": 6.66
+     },
+     {
+      "date": "2026-08-27",
+      "value": 6.66
+     },
+     {
+      "date": "2026-09-24",
+      "value": 7.03
+     },
+     {
+      "date": "2026-10-29",
+      "value": 7.24
+     },
+     {
+      "date": "2026-11-25",
+      "value": 7.21
+     },
+     {
+      "date": "2026-12-10",
+      "value": 7.23
+     }
+    ],
+    "mode": "auto"
+   },
+   "home_price": {
+    "label": "Median existing-home price",
+    "pillar": "Housing and rates",
+    "value": 416700,
+    "display": null,
+    "unit": "$",
+    "period": "Oct 2026",
+    "prior_value": null,
+    "prior_period": null,
+    "yoy_pct": 0.4,
+    "better": "down",
+    "source": "National Association of Realtors",
+    "source_url": "https://mortgagenewsdaily.com/news/11132026-existing-home-sales-nar-inventory-prices-appr",
+    "history": [],
+    "mode": "manual"
+   },
+   "rent": {
+    "label": "Median rent (Apartment List)",
+    "pillar": "Housing and rates",
+    "value": 1388,
+    "display": null,
+    "unit": "$",
+    "period": "Sep 2026",
+    "prior_value": null,
+    "prior_period": null,
+    "yoy_pct": -0.4,
+    "better": "down",
+    "source": "Apartment List",
+    "source_url": "https://www.apartmentlist.com/rental-management/navigating-rental-landscape-oct-2026",
+    "history": [],
+    "mode": "manual"
+   },
+   "confidence": {
+    "label": "Consumer sentiment (U. of Michigan, 1966=100)",
+    "pillar": "Mood",
+    "unit": "index",
+    "better": "up",
+    "value": 48,
+    "display": null,
+    "period": "Oct 2026",
+    "date": "2026-10-01",
+    "prior_value": 48.1,
+    "prior_period": "Sep 2026",
+    "yoy_pct": null,
+    "source": "University of Michigan Surveys of Consumers (via FRED)",
+    "source_url": "https://fred.stlouisfed.org/series/UMCSENT",
+    "history": [
+     {
+      "date": "2024-10-01",
+      "value": 70.5
+     },
+     {
+      "date": "2024-11-01",
+      "value": 71.8
+     },
+     {
+      "date": "2024-12-01",
+      "value": 74
+     },
+     {
+      "date": "2025-01-01",
+      "value": 71.7
+     },
+     {
+      "date": "2025-02-01",
+      "value": 64.7
+     },
+     {
+      "date": "2025-03-01",
+      "value": 57
+     },
+     {
+      "date": "2025-04-01",
+      "value": 52.2
+     },
+     {
+      "date": "2025-05-01",
+      "value": 52.2
+     },
+     {
+      "date": "2025-06-01",
+      "value": 60.7
+     },
+     {
+      "date": "2025-07-01",
+      "value": 61.7
+     },
+     {
+      "date": "2025-08-01",
+      "value": 58.2
+     },
+     {
+      "date": "2025-09-01",
+      "value": 55.1
+     },
+     {
+      "date": "2025-10-01",
+      "value": 53.6
+     },
+     {
+      "date": "2025-11-01",
+      "value": 51
+     },
+     {
+      "date": "2025-12-01",
+      "value": 52.9
+     },
+     {
+      "date": "2026-01-01",
+      "value": 56.4
+     },
+     {
+      "date": "2026-02-01",
+      "value": 56.6
+     },
+     {
+      "date": "2026-03-01",
+      "value": 53.3
+     },
+     {
+      "date": "2026-04-01",
+      "value": 49.8
+     },
+     {
+      "date": "2026-05-01",
+      "value": 44.8
+     },
+     {
+      "date": "2026-06-01",
+      "value": 49.5
+     },
+     {
+      "date": "2026-07-01",
+      "value": 55.2
+     },
+     {
+      "date": "2026-08-01",
+      "value": 51.7
+     },
+     {
+      "date": "2026-09-01",
+      "value": 48.1
+     },
+     {
+      "date": "2026-10-01",
+      "value": 48
+     }
+    ],
+    "mode": "auto"
+   }
+  }
+ }
+}
