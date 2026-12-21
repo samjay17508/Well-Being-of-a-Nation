@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T03:56:17.265Z",
+ "generated": "2026-12-21T15:55:56.159Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -7,20 +7,16 @@
     "pillar": "Cost of living",
     "unit": "%",
     "better": "down",
-    "value": 3.1,
+    "value": 2.4,
     "display": null,
-    "period": "Oct 2026",
-    "date": "2026-10-01",
+    "period": "Nov 2026",
+    "date": "2026-11-01",
     "prior_value": 3.1,
-    "prior_period": "Sep 2026",
+    "prior_period": "Oct 2026",
     "yoy_pct": null,
     "source": "Statistics Canada CPI (table 18-10-0004)",
     "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
     "history": [
-     {
-      "date": "2024-10-01",
-      "value": 2
-     },
      {
       "date": "2024-11-01",
       "value": 1.9
@@ -116,6 +112,10 @@
      {
       "date": "2026-10-01",
       "value": 3.1
+     },
+     {
+      "date": "2026-11-01",
+      "value": 2.4
      }
     ],
     "mode": "auto"
@@ -125,20 +125,16 @@
     "pillar": "Cost of living",
     "unit": "%",
     "better": "down",
-    "value": 2,
+    "value": 1.5,
     "display": null,
-    "period": "Oct 2026",
-    "date": "2026-10-01",
-    "prior_value": 1.7,
-    "prior_period": "Sep 2026",
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 2,
+    "prior_period": "Oct 2026",
     "yoy_pct": null,
     "source": "Statistics Canada CPI, food purchased from stores",
     "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
     "history": [
-     {
-      "date": "2024-10-01",
-      "value": 2.7
-     },
      {
       "date": "2024-11-01",
       "value": 2.6
@@ -234,6 +230,10 @@
      {
       "date": "2026-10-01",
       "value": 2
+     },
+     {
+      "date": "2026-11-01",
+      "value": 1.5
      }
     ],
     "mode": "auto"
@@ -245,18 +245,14 @@
     "better": "down",
     "value": 1.4,
     "display": null,
-    "period": "Oct 2026",
-    "date": "2026-10-01",
-    "prior_value": 1.8,
-    "prior_period": "Sep 2026",
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 1.4,
+    "prior_period": "Oct 2026",
     "yoy_pct": null,
     "source": "Statistics Canada CPI, shelter",
     "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
     "history": [
-     {
-      "date": "2024-10-01",
-      "value": 4.8
-     },
      {
       "date": "2024-11-01",
       "value": 4.6
@@ -351,6 +347,10 @@
      },
      {
       "date": "2026-10-01",
+      "value": 1.4
+     },
+     {
+      "date": "2026-11-01",
       "value": 1.4
      }
     ],
@@ -632,7 +632,7 @@
       "value": 2.5
      },
      {
-      "date": "2026-12-10",
+      "date": "2026-12-18",
       "value": 2.75
      }
     ],
@@ -645,10 +645,10 @@
     "better": "down",
     "value": 6.19,
     "display": null,
-    "period": "Dec 9, 2026",
-    "date": "2026-12-09",
+    "period": "Dec 16, 2026",
+    "date": "2026-12-16",
     "prior_value": 6.19,
-    "prior_period": "Dec 2, 2026",
+    "prior_period": "Dec 9, 2026",
     "yoy_pct": null,
     "source": "Bank of Canada, chartered bank posted 5-year conventional mortgage rate",
     "source_url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
@@ -750,7 +750,7 @@
       "value": 6.19
      },
      {
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "value": 6.19
      }
     ],
@@ -1276,7 +1276,7 @@
       "value": 4
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "wages": {
     "label": "Average hourly wage growth (12-month)",
@@ -1512,7 +1512,7 @@
       "value": 4.13
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "mortgage": {
     "label": "Typical 30-year fixed mortgage rate",
@@ -1630,7 +1630,7 @@
       "value": 7.23
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "home_price": {
     "label": "Median existing-home price",
@@ -1669,20 +1669,16 @@
     "pillar": "Mood",
     "unit": "index",
     "better": "up",
-    "value": 48,
+    "value": 51.5,
     "display": null,
-    "period": "Oct 2026",
-    "date": "2026-10-01",
-    "prior_value": 48.1,
-    "prior_period": "Sep 2026",
+    "period": "Nov 2026",
+    "date": "2026-11-01",
+    "prior_value": 48,
+    "prior_period": "Oct 2026",
     "yoy_pct": null,
     "source": "University of Michigan Surveys of Consumers (via FRED)",
     "source_url": "https://fred.stlouisfed.org/series/UMCSENT",
     "history": [
-     {
-      "date": "2024-10-01",
-      "value": 70.5
-     },
      {
       "date": "2024-11-01",
       "value": 71.8
@@ -1778,6 +1774,10 @@
      {
       "date": "2026-10-01",
       "value": 48
+     },
+     {
+      "date": "2026-11-01",
+      "value": 51.5
      }
     ],
     "mode": "auto"
