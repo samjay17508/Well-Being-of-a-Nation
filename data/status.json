@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T15:55:56.159Z",
+ "generated": "2026-12-22T15:56:00.156Z",
  "ok": [
   "Canada/cpi",
   "Canada/groceries",
@@ -11,26 +11,12 @@
   "USA/cpi",
   "USA/groceries",
   "USA/shelter",
+  "USA/unemp",
   "USA/wages",
+  "USA/policy",
+  "USA/mortgage",
   "USA/confidence"
  ],
- "kept": [
-  "USA/unemp",
-  "USA/policy",
-  "USA/mortgage"
- ],
- "problems": [
-  {
-   "indicator": "USA/unemp",
-   "error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2022-12-21: HTTP 403"
-  },
-  {
-   "indicator": "USA/policy",
-   "error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2022-12-21: HTTP 403"
-  },
-  {
-   "indicator": "USA/mortgage",
-   "error": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US&cosd=2022-12-21: HTTP 403"
-  }
- ]
+ "kept": [],
+ "problems": []
 }
