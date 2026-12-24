@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:54:43.173Z",
+ "generated": "2026-12-24T13:11:33.465Z",
  "ok": [
   "Canada/cpi",
   "Canada/groceries",
@@ -16,29 +16,23 @@
   "USA/policy",
   "USA/mortgage",
   "USA/confidence",
+  "OECD/BIS consumer prices (14 countries)",
+  "OECD/BIS house prices (43 countries)",
   "OECD/BIS consumer confidence (42 countries)"
  ],
  "kept": [],
  "problems": [
   {
-   "indicator": "All countries/consumer prices",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M+Q.N.CPI.PA._T+CP01+CP041.N.GY: HTTP 500"
-  },
-  {
    "indicator": "All countries/unemployment",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q: HTTP 500"
-  },
-  {
-   "indicator": "All countries/house prices",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI_TARGET@DF_RHPI_TARGET,1.1/COU..Q.RHPI.PA.N.GY..: HTTP 500"
+   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q: HTTP 500 (after 5 tries)"
   },
   {
    "indicator": "All countries/policy rates",
-   "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all: HTTP 503"
+   "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all: HTTP 503 (after 5 tries)"
   },
   {
    "indicator": "All countries/household budget shares",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.: HTTP 500"
+   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.: HTTP 500 (after 5 tries)"
   }
  ]
 }
