@@ -18,15 +18,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getText(url, mockName) {
   if (MOCK) return readFile(`${MOCK}/${mockName}`, 'utf8');
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  // The OECD service sometimes answers 500 or 503 for a few minutes; wait and try again.
+  const waits = [5000, 15000, 30000, 60000];
+  for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'wellbeing-app data updater', Accept: 'text/csv, */*' } });
       if (res.status === 404) return ''; // the service's way of saying "no rows"
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (e) {
-      if (attempt === 3) throw new Error(`${url.split('?')[0]}: ${e.message}`);
-      await sleep(4000 * attempt);
+      if (attempt >= waits.length) throw new Error(`${url.split('?')[0]}: ${e.message} (after ${waits.length + 1} tries)`);
+      await sleep(waits[attempt]);
     }
   }
 }
