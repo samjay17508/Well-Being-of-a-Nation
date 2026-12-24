@@ -1,11 +1,13 @@
 name: Update data and publish
 
-# Runs every weekday afternoon (after the 8:30 a.m. ET releases from
-# Statistics Canada and BLS), whenever anything is pushed to main,
+# Runs twice every weekday (after the 8:30 a.m. ET releases from
+# Statistics Canada and BLS, and again in the evening in case the OECD
+# turned requests away earlier), whenever anything is pushed to main,
 # and whenever you press "Run workflow" on the Actions tab.
 on:
   schedule:
     - cron: '17 15 * * 1-5'
+    - cron: '47 21 * * 1-5'
   push:
     branches: [main]
   workflow_dispatch:

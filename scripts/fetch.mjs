@@ -189,8 +189,14 @@ async function main() {
   const names = Object.keys(out.countries).sort((a, b) => (a === 'Canada' ? -1 : b === 'Canada' ? 1 : a === 'USA' ? -1 : b === 'USA' ? 1 : a.localeCompare(b)));
   out.countries = Object.fromEntries(names.map((n) => [n, Object.fromEntries(ORDER.filter((id) => out.countries[n][id]).map((id) => [id, out.countries[n][id]]))]));
 
-  const budget = await worldBudget(status);
-  if (budget) await writeFile(path('data/budget_world.json'), JSON.stringify(budget) + '\n');
+  // Household budget shares are yearly figures: fetch them at most once a week
+  // (or whenever the file is missing) to stay within the OECD's request limit.
+  let budgetAge = Infinity;
+  try { budgetAge = (Date.now() - Date.parse(JSON.parse(await readFile(path('data/budget_world.json'), 'utf8')).generated)) / 864e5; } catch (e) {}
+  if (budgetAge > 7 || process.env.FORCE_BUDGET) {
+    const budget = await worldBudget(status);
+    if (budget) await writeFile(path('data/budget_world.json'), JSON.stringify(budget) + '\n');
+  } else status.ok.push(`OECD household budget shares (kept, ${Math.floor(budgetAge)} days old)`);
 
   await writeFile(path('data/latest.json'), JSON.stringify(out, null, 1) + '\n');
   await writeFile(path('data/status.json'), JSON.stringify(status, null, 1) + '\n');

@@ -18,8 +18,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getText(url, mockName) {
   if (MOCK) return readFile(`${MOCK}/${mockName}`, 'utf8');
-  // The OECD service sometimes answers 500 or 503 for a few minutes; wait and try again.
-  const waits = [5000, 15000, 30000, 60000];
+  // The OECD limits how many requests it takes from one network address in a
+  // given period, and answers 500 once that is used up. GitHub's machines share
+  // addresses, so one patient retry is all that helps; more would use up the
+  // allowance faster.
+  const waits = [65000];
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'wellbeing-app data updater', Accept: 'text/csv, */*' } });
@@ -60,7 +63,7 @@ export function parseCsv(text) {
 async function oecd(flow, key, params, mockName) {
   const url = `${OECD}/${flow}/${key}?format=csvfile&${params}`;
   const text = await getText(url, mockName);
-  await sleep(MOCK ? 0 : 2500);
+  await sleep(MOCK ? 0 : 4000);
   return parseCsv(text).filter((r) => r.OBS_VALUE !== '' && r.OBS_VALUE != null && !isNaN(+r.OBS_VALUE));
 }
 
@@ -143,12 +146,27 @@ export async function worldPulse(status) {
   };
 
   await attempt('consumer prices', async () => {
-    const rows = await oecd('OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0', '.M+Q.N.CPI.PA._T+CP01+CP041.N.GY', `startPeriod=${yearsAgo(3)}`, 'oecd-cpi.csv');
+    // Countries that have moved to the newer COICOP 2018 classification are
+    // in a second dataset; for each country and item use whichever is newer.
+    const key = '.M+Q.N.CPI.PA._T+CP01+CP041.N.GY';
+    const params = `startPeriod=${yearsAgo(3)}`;
+    let older = [], newer = [], errs = [];
+    try { older = await oecd('OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0', key, params, 'oecd-cpi.csv'); } catch (e) { errs.push(e); }
+    try { newer = await oecd('OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0', key, params, 'oecd-cpi2018.csv'); } catch (e) { errs.push(e); }
+    if (errs.length === 2) throw errs[0];
     const ids = { _T: 'cpi', CP01: 'groceries', CP041: 'shelter' };
     let n = 0;
     for (const [exp, id] of Object.entries(ids)) {
-      byCountry(rows, (r) => r.EXPENDITURE === exp).forEach((list, code) => { const rec = record(preferMonthly(list), META[id], { maxAgeMonths: 8 }); if (rec) { put(code, id, rec); if (id === 'cpi') n++; } });
+      const a = byCountry(older, (r) => r.EXPENDITURE === exp), b = byCountry(newer, (r) => r.EXPENDITURE === exp);
+      new Set([...a.keys(), ...b.keys()]).forEach((code) => {
+        const recs = [a.get(code), b.get(code)].filter(Boolean).map((list) => record(preferMonthly(list), META[id], { maxAgeMonths: 8 })).filter(Boolean);
+        if (!recs.length) return;
+        recs.sort((x, y) => (x.date < y.date ? 1 : -1));
+        put(code, id, recs[0]);
+        if (id === 'cpi') n++;
+      });
     }
+    if (errs.length) status.problems.push({ indicator: 'All countries/consumer prices (one of two OECD price datasets)', error: String(errs[0].message || errs[0]) });
     return n;
   });
 
@@ -229,7 +247,11 @@ export async function worldBudget(status) {
   });
   try {
     add(await oecd('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0', 'A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.', start, 'oecd-t5.csv'), 'c1999');
-    add(await oecd('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0', 'A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.', start, 'oecd-t5a.csv'), 'c2018');
+    try {
+      add(await oecd('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0', 'A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.', start, 'oecd-t5a.csv'), 'c2018');
+    } catch (e) {
+      status.problems.push({ indicator: 'All countries/household spending, newer classification (latest years may be missing)', error: String(e.message || e) });
+    }
     const inc = await oecd('OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1', 'A..S1M..C.B6G...XDC....', start, 'oecd-t14.csv');
     const income = {};
     inc.forEach((r) => { if (COUNTRIES[r.REF_AREA]) (income[r.REF_AREA] ||= {})[r.TIME_PERIOD] = +r.OBS_VALUE * 10 ** (+r.UNIT_MULT || 0); });
