@@ -316,8 +316,11 @@
     fillCountrySelects(); renderWorld(); renderTrend();
   }).catch((e) => {
     console.error(e);
-    $('#updated').textContent = 'The country figures haven’t loaded. Check your connection and reopen the page.';
-    $('#w-bars').textContent = 'Country figures unavailable.';
+    const missing = /\s404$/.test(e.message);
+    $('#updated').textContent = missing
+      ? 'The country comparison is still being collected from the OECD. It appears after the next successful update; the Canada section below works now.'
+      : 'The country figures haven’t loaded. Check your connection and reopen the page.';
+    $('#w-bars').textContent = missing ? 'Country comparison coming after the next OECD update.' : 'Country figures unavailable.';
   });
   load('data/budget_canada.json').then((d) => {
     C.rows = d.rows; C.year = d3.max(d.rows, (r) => r.year); C.base = d3.min(d.rows, (r) => r.year);
