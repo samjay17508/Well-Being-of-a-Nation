@@ -1,8 +1,8 @@
 // Offline support: the app shell is cached; figures are fetched fresh when
 // online and fall back to the last copy when offline.
-const SHELL = 'wb-shell-v1';
+const SHELL = 'wb-shell-v2';
 const DATA = 'wb-data';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'vendor/d3.min.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'budget.html', 'styles.css', 'app.js', 'budget.js', 'vendor/d3.min.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -26,5 +26,11 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  // app files: use the network when it answers, the cached copy when offline
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request))
+  );
 });

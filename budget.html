@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Household budget · Well-Being of a Nation</title>
+<meta name="description" content="Where household income goes across dozens of countries: housing, food, transport and health, and what is left. Plus Canada’s median household budget since 1990.">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Well-Being">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Well-Being of a Nation</h1>
+      <p class="updated" id="updated">Loading…</p>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a class="tablink" href="index.html#pulse">Monthly pulse</a>
+      <a class="tablink" href="index.html#compare">Compare countries</a>
+      <a class="tablink" href="budget.html" aria-current="page">Household budget</a>
+      <a class="tablink" href="index.html#long">Long view</a>
+      <a class="tablink" href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="world">
+      <h2 class="section-h first">Where household income goes, country by country</h2>
+      <p class="note">Each bar is all of a country’s household disposable income in its latest year, split into the four big essentials, everything else households spend on, and what they save. From the OECD national accounts, so these are whole-country averages, not the median household.</p>
+      <div class="controls">
+        <label for="w-sort">Sort by</label>
+        <select id="w-sort">
+          <option value="left">Left after the four essentials</option>
+          <option value="housing">Housing</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="health">Health</option>
+          <option value="saved">Saved</option>
+          <option value="name">Country name</option>
+        </select>
+        <label><input type="checkbox" id="w-agg"> Show euro area and EU</label>
+      </div>
+      <div class="legend" id="w-legend"></div>
+      <div class="chart tall" id="w-bars"></div>
+    </section>
+
+    <section id="trend">
+      <h2 class="section-h">One country over time</h2>
+      <p class="note">Each essential as a share of household disposable income, and what is left after all four, every year the OECD has figures for.</p>
+      <div class="controls">
+        <label for="t-country">Country</label>
+        <select id="t-country"></select>
+        <label for="t-compare">Compared with</label>
+        <select id="t-compare"><option value="">No comparison</option></select>
+      </div>
+      <p class="lede" id="t-lede"></p>
+      <div class="legend" id="t-legend"></div>
+      <div class="chart" id="t-chart"></div>
+    </section>
+
+    <section id="canada">
+      <h2 class="section-h">Canada in detail: what’s left of a median paycheque</h2>
+      <p class="note">From the 1990–2025 workbook: the median household’s take-home pay each month, less its four biggest expenses. Housing is either the average 1-bedroom rent or a new mortgage on the average home at that year’s 5-year fixed rate with 20% down. 2025 is a partial year.</p>
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="Household">
+          <button type="button" data-mode="rent" aria-pressed="true">Renting a 1-bedroom</button>
+          <button type="button" data-mode="buy" aria-pressed="false">Buying the average home</button>
+        </div>
+        <label for="c-year">Year</label> <select id="c-year"></select>
+        <label for="c-base">Compared with</label> <select id="c-base"></select>
+      </div>
+      <div class="lede" id="c-lede"></div>
+      <div class="legend" id="c-legend"></div>
+      <div class="chart short" id="c-bars"></div>
+      <div class="scroll"><table class="grid" id="c-table" aria-label="Monthly budget for the two years compared"></table></div>
+      <h3 class="section-h">35 years of the monthly budget</h3>
+      <p class="note">Each column is one year’s take-home pay, split into the same five parts. The two years you picked are outlined.</p>
+      <div class="chart" id="c-cols"></div>
+      <h3 class="section-h">Money left each month, adjusted for prices</h3>
+      <p class="note">In 2002 dollars (left over ÷ consumer price index × 100), so years compare fairly.</p>
+      <div class="legend" id="c-real-legend"></div>
+      <div class="chart" id="c-real"></div>
+    </section>
+
+    <section id="notes">
+      <h2 class="section-h">Reading these figures</h2>
+      <ul class="plain">
+        <li>The country comparison uses household final consumption expenditure by purpose and gross disposable income of households (with non-profits serving households) from the OECD national accounts. Shares are of disposable income, so what is not spent is counted as saved.</li>
+        <li>Housing includes rent, the imputed rent of owner-occupied homes, water, electricity and heating fuel. It is not the same as the Canadian rent or mortgage figures further down.</li>
+        <li>Health counts only what households themselves spend. In the United States this includes care paid through Medicare and Medicaid, which is why its health share is far higher than in countries where government pays directly.</li>
+        <li>Spending is measured within each country’s borders, so tourism raises it a little in countries such as Luxembourg and lowers it in countries whose residents spend a lot abroad.</li>
+        <li>Countries are shown for their latest year with all the needed figures; that year is printed beside each country and differs between them.</li>
+      </ul>
+    </section>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="budget.js"></script>
+</body>
+</html>

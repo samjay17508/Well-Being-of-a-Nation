@@ -34,12 +34,12 @@ jobs:
 
       - name: Save new figures to the repository
         run: |
-          if git diff --quiet -- data/latest.json && git ls-files --error-unmatch data/status.json >/dev/null 2>&1 && git diff --quiet -- data/status.json; then
+          if [ -z "$(git status --porcelain -- data/latest.json data/status.json data/budget_world.json)" ]; then
             echo "No new figures."
           else
             git config user.name  "wellbeing-data-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add data/latest.json data/status.json
+            git add -A data/
             git commit -m "Update figures $(date -u +%Y-%m-%d)"
             git push
           fi
@@ -47,7 +47,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/vendor
-          cp index.html styles.css app.js sw.js manifest.webmanifest .nojekyll _site/
+          cp index.html budget.html styles.css app.js budget.js sw.js manifest.webmanifest .nojekyll _site/
           cp -r data _site/
           npm pack d3@7.9.0 --silent
           tar -xzf d3-7.9.0.tgz package/dist/d3.min.js

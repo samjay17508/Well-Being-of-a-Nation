@@ -11,6 +11,8 @@
   --bad: #B03A2E;
   --serif: "Iowan Old Style", "Source Serif 4", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Public Sans", Roboto, Arial, sans-serif;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --on-s1: #ffffff; --on-s2: #191919; --on-s3: #191919; --on-s4: #191919; --on-s5: #191919; --on-s6: #ffffff;
   --radius: 14px;
   --gap: 16px;
   color-scheme: light dark;
@@ -27,6 +29,8 @@
     --blue: #7EAEDD;
     --good: #6CC593;
     --bad: #E0786C;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+    --on-s1: #ffffff; --on-s2: #191919; --on-s3: #191919; --on-s4: #191919; --on-s5: #191919; --on-s6: #191919;
   }
 }
 * { box-sizing: border-box; }
@@ -109,3 +113,30 @@ select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px soli
   .view:not([hidden]) { animation: fade .18s ease-out; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* ---------- shared: nav link to the budget page, compare table ---------- */
+.tabs a.tablink { font-size: 0.95rem; color: var(--muted); padding: 10px 12px; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a.tablink[aria-current="page"] { color: var(--ink); border-bottom-color: var(--red); font-weight: 600; }
+.chip .x { margin-left: 6px; color: var(--muted); }
+.chip[aria-pressed="true"] .x { color: var(--paper); }
+.addcountry { font-size: 0.9rem; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.grid { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+table.grid th, table.grid td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.grid th:first-child, table.grid td:first-child { text-align: left; position: sticky; left: 0; background: var(--paper); }
+table.grid thead th { color: var(--muted); font-weight: 600; font-size: 0.78rem; cursor: pointer; user-select: none; vertical-align: bottom; }
+table.grid thead th[aria-sort] { color: var(--ink); }
+table.grid tbody tr.picked td { background: var(--band); }
+table.grid tbody tr.picked td:first-child { background: var(--band); }
+table.grid td .per { display: block; font-size: 0.7rem; color: var(--muted); }
+table.grid td button.linky { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); cursor: pointer; text-align: left; }
+.search { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); min-width: 200px; }
+.swatch-sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.chart text.in { font-weight: 600; font-size: 11px; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.toggle button { font: inherit; font-size: 0.9rem; background: var(--panel); color: var(--muted); border: 0; padding: 8px 12px; cursor: pointer; }
+.toggle button + button { border-left: 1px solid var(--line); }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.lede p { font-size: 1.05rem; line-height: 1.55; max-width: 68ch; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.chart.short { min-height: 180px; }
+.chart.tall { min-height: 0; }

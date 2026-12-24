@@ -3,9 +3,9 @@
   'use strict';
 
   // ---------- configuration ----------
-  const ORDER = ['cpi', 'groceries', 'shelter', 'unemp', 'wages', 'policy', 'mortgage', 'home_price', 'rent', 'confidence'];
+  const ORDER = ['cpi', 'groceries', 'shelter', 'unemp', 'wages', 'policy', 'mortgage', 'home_price', 'house_prices', 'rent', 'confidence'];
   const NAMES = {
-    cpi: 'Headline inflation', groceries: 'Grocery inflation', shelter: 'Shelter inflation',
+    cpi: 'Headline inflation', groceries: 'Food inflation', shelter: 'Shelter and rent inflation', house_prices: 'House price growth',
     unemp: 'Unemployment rate', wages: 'Wage growth',
     policy: 'Central bank rate', mortgage: 'Mortgage rate', home_price: 'Home price', rent: 'Rent',
     confidence: 'Consumer confidence',
@@ -55,19 +55,27 @@
   function shown() { return countries().filter((c) => state.selected.has(c)); }
 
   // ---------- pulse ----------
+  function saveSelection() { try { localStorage.setItem('wb-countries', JSON.stringify([...state.selected])); } catch (e) {} }
+  function addCountry(c) { state.selected.add(c); saveSelection(); renderPulse(); }
   function renderChips() {
     const box = $('#country-chips');
     box.replaceChildren();
-    countries().forEach((c) => {
+    shown().forEach((c) => {
       const b = el('button', 'chip', c);
-      b.setAttribute('aria-pressed', state.selected.has(c));
+      b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('aria-label', `Remove ${c}`);
+      b.title = 'Remove from the pulse';
+      if (state.selected.size > 1) b.append(el('span', 'x', '×'));
       b.addEventListener('click', () => {
-        if (state.selected.has(c) && state.selected.size > 1) state.selected.delete(c); else state.selected.add(c);
-        try { localStorage.setItem('wb-countries', JSON.stringify([...state.selected])); } catch (e) {}
-        renderPulse();
+        if (state.selected.size > 1) { state.selected.delete(c); saveSelection(); renderPulse(); }
       });
       box.append(b);
     });
+    const add = $('#add-country');
+    const rest = countries().filter((c) => !state.selected.has(c)).sort((a, b) => a.localeCompare(b));
+    add.replaceChildren(new Option(`Add a country (${rest.length} more)`, ''), ...rest.map((c) => new Option(c, c)));
+    add.hidden = !rest.length;
+    add.onchange = () => { if (add.value) addCountry(add.value); };
   }
 
   function realPay(c) {
@@ -177,7 +185,8 @@
           const badge = el('span', 'badge ' + mode[0], mode[1]);
           meta.append(badge, ' ' + r.period + ' · ');
           if (r.source_url) { const a = el('a', null, r.source); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener'; meta.append(a); } else meta.append(r.source);
-          if (r.label && /\(/.test(r.label) && id === 'confidence') meta.append(' · ' + r.label.replace(/^.*\(/, '').replace(/\)$/, ''));
+          const detail = r.label && r.label.match(/\(([^)]*)\)/);
+          if (detail && !/^12-month$/.test(detail[1])) meta.append(' · ' + detail[1].replace(/^12-month, /, ''));
           if (id === 'mortgage' || id === 'home_price' || id === 'rent') meta.append(' · ' + r.label.replace(/\s*\(.*\)$/, ''));
           row.append(meta);
           rows.append(row);
@@ -309,11 +318,65 @@
     box.append(div);
   }
 
+  // ---------- compare countries ----------
+  const CMP = [['cpi', 'Inflation'], ['groceries', 'Food'], ['shelter', 'Rent / shelter'], ['unemp', 'Unemployment'], ['policy', 'Policy rate'], ['house_prices', 'House prices'], ['confidence', 'Confidence']];
+  const cmpState = { key: 'cpi', dir: -1, q: '' };
+  function renderCompare() {
+    const tbl = $('#cmp-table');
+    tbl.replaceChildren();
+    const thead = el('thead'); const htr = el('tr');
+    const head = (key, label) => {
+      const th = el('th', null, label);
+      th.tabIndex = 0;
+      if (cmpState.key === key) { th.setAttribute('aria-sort', cmpState.dir < 0 ? 'descending' : 'ascending'); th.textContent = label + (cmpState.dir < 0 ? ' ▼' : ' ▲'); }
+      const go = () => { if (cmpState.key === key) cmpState.dir *= -1; else { cmpState.key = key; cmpState.dir = key === 'name' ? 1 : -1; } renderCompare(); };
+      th.addEventListener('click', go);
+      th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      return th;
+    };
+    htr.append(head('name', 'Country'), ...CMP.map(([k, l]) => head(k, l)));
+    thead.append(htr);
+    const q = cmpState.q.trim().toLowerCase();
+    let names = countries().filter((c) => !q || c.toLowerCase().includes(q));
+    const val = (c, k) => { const r = state.latest.countries[c][k]; return r ? r.value : null; };
+    names.sort((a, b) => {
+      if (cmpState.key === 'name') return cmpState.dir * a.localeCompare(b);
+      const va = val(a, cmpState.key), vb = val(b, cmpState.key);
+      if (va == null && vb == null) return a.localeCompare(b);
+      if (va == null) return 1; if (vb == null) return -1;
+      return cmpState.dir * (va - vb);
+    });
+    const tbody = el('tbody');
+    names.forEach((c) => {
+      const tr = el('tr');
+      if (state.selected.has(c)) tr.className = 'picked';
+      const nm = el('td');
+      const btn = el('button', 'linky', c);
+      btn.title = state.selected.has(c) ? 'Shown on the Monthly pulse' : 'Add to the Monthly pulse';
+      btn.addEventListener('click', () => { state.selected.add(c); saveSelection(); renderPulse(); renderCompare(); history.replaceState(null, '', '#pulse'); show('pulse'); window.scrollTo(0, 0); });
+      nm.append(btn);
+      tr.append(nm);
+      CMP.forEach(([k]) => {
+        const r = state.latest.countries[c][k];
+        const td = el('td');
+        if (!r) { td.append(el('span', 'flat', '—')); tr.append(td); return; }
+        const ch = change(r);
+        const v = el('span', ch && ch.verdict === 'worse' ? 'bad' : ch && ch.verdict === 'better' ? 'good' : '', fmtValue(r));
+        td.append(v, el('span', 'per', (r.mode === 'stale' ? 'last known · ' : '') + r.period));
+        td.title = `${r.label} · ${r.period}${ch ? ` · ${ch.v > 0 ? '+' : ''}${ch.v}${ch.unit} ${ch.against} (${ch.verdict})` : ''} · ${r.source}`;
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+    tbl.append(thead, tbody);
+  }
+
   // ---------- navigation ----------
   function show(view) {
     document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === view));
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + view; });
     if (view === 'long' && state.annual) { renderTiles(); renderChart(); }
+    if (view === 'compare' && state.latest) renderCompare();
     tip().hidden = true;
   }
 
@@ -323,6 +386,7 @@
       show(b.dataset.view);
     }));
     $('#lr-metric').addEventListener('change', (e) => { state.metric = e.target.value; renderChart(); });
+    $('#cmp-search').addEventListener('input', (e) => { cmpState.q = e.target.value; renderCompare(); });
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) > 30 && !$('#view-long').hidden) { w = window.innerWidth; renderChart(); } });
     window.addEventListener('scroll', () => { tip().hidden = true; }, { passive: true });
@@ -332,14 +396,14 @@
         state.latest = latest; state.annual = annual; state.status = status;
         let saved = null;
         try { saved = JSON.parse(localStorage.getItem('wb-countries') || 'null'); } catch (e) {}
-        countries().forEach((c) => { if (!saved || saved.includes(c)) state.selected.add(c); });
-        if (!state.selected.size) countries().forEach((c) => state.selected.add(c));
+        countries().forEach((c) => { if (saved ? saved.includes(c) : (c === 'Canada' || c === 'USA')) state.selected.add(c); });
+        if (!state.selected.size) countries().slice(0, 2).forEach((c) => state.selected.add(c));
         const when = new Date(latest.generated);
-        $('#updated').textContent = 'Figures checked ' + when.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+        $('#updated').textContent = `${countries().length} countries · figures checked ` + when.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
         renderPulse();
         renderStatus();
         const v = (location.hash || '#pulse').slice(1);
-        show(['pulse', 'long', 'about'].includes(v) ? v : 'pulse');
+        show(['pulse', 'compare', 'long', 'about'].includes(v) ? v : 'pulse');
       })
       .catch((e) => { $('#updated').textContent = 'Couldn’t load the figures. Check your connection and reopen the app.'; console.error(e); });
 

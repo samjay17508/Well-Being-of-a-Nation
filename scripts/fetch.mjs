@@ -7,6 +7,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { SERIES, ORDER } from './series.mjs';
+import { worldPulse, worldBudget } from './world.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const path = (p) => new URL(p, ROOT);
@@ -152,7 +153,6 @@ async function main() {
     for (const id of ORDER) {
       const cfg = SERIES[country]?.[id];
       const hand = manual.countries[country]?.[id];
-      const before = prev.countries?.[country]?.[id];
       if (cfg) {
         try {
           const raw = await PROVIDERS[cfg.provider](cfg);
@@ -165,9 +165,32 @@ async function main() {
         }
       }
       if (hand) { out.countries[country][id] = { ...hand, mode: 'manual' }; continue; }
-      if (before) { out.countries[country][id] = { ...before, mode: before.mode === 'auto' ? 'stale' : before.mode }; status.kept.push(`${country}/${id}`); }
+      // Nothing yet: the OECD/BIS figures below fill the gap if they can,
+      // and failing that the last value shown is kept.
     }
   }
+
+  // Many more countries from the OECD and the BIS. A country's own official
+  // feeds (Canada, USA) and hand-kept figures always win over these.
+  const world = await worldPulse(status);
+  for (const [name, recs] of Object.entries(world)) {
+    const mine = (out.countries[name] ||= {});
+    for (const [id, rec] of Object.entries(recs)) if (!mine[id]) mine[id] = rec;
+  }
+  // Anything shown before that no feed supplied this time stays, marked as last known.
+  for (const [name, recs] of Object.entries(prev.countries || {})) {
+    for (const [id, rec] of Object.entries(recs)) {
+      if (out.countries[name]?.[id]) continue;
+      (out.countries[name] ||= {})[id] = { ...rec, mode: rec.mode === 'auto' ? 'stale' : rec.mode };
+      status.kept.push(`${name}/${id}`);
+    }
+  }
+  // Canada and USA first, then the rest alphabetically; indicators in screen order.
+  const names = Object.keys(out.countries).sort((a, b) => (a === 'Canada' ? -1 : b === 'Canada' ? 1 : a === 'USA' ? -1 : b === 'USA' ? 1 : a.localeCompare(b)));
+  out.countries = Object.fromEntries(names.map((n) => [n, Object.fromEntries(ORDER.filter((id) => out.countries[n][id]).map((id) => [id, out.countries[n][id]]))]));
+
+  const budget = await worldBudget(status);
+  if (budget) await writeFile(path('data/budget_world.json'), JSON.stringify(budget) + '\n');
 
   await writeFile(path('data/latest.json'), JSON.stringify(out, null, 1) + '\n');
   await writeFile(path('data/status.json'), JSON.stringify(status, null, 1) + '\n');

@@ -25,6 +25,8 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-pulse" aria-controls="view-pulse" aria-selected="true" data-view="pulse">Monthly pulse</button>
+      <button role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" data-view="compare">Compare countries</button>
+      <a class="tablink" href="budget.html">Household budget</a>
       <button role="tab" id="tab-long" aria-controls="view-long" aria-selected="false" data-view="long">Long view</button>
       <button role="tab" id="tab-about" aria-controls="view-about" aria-selected="false" data-view="about">About</button>
     </nav>
@@ -32,7 +34,10 @@
 
   <main>
     <section class="view" id="view-pulse" role="tabpanel" aria-labelledby="tab-pulse">
-      <div class="chips" id="country-chips" role="group" aria-label="Countries shown"></div>
+      <div class="controls" style="margin-top:16px">
+        <div class="chips" id="country-chips" role="group" aria-label="Countries shown" style="margin:0"></div>
+        <select id="add-country" class="addcountry" aria-label="Add a country"></select>
+      </div>
 
       <div class="summary" id="summary"></div>
 
@@ -45,6 +50,14 @@
       <div class="cards" id="payment"></div>
 
       <div id="indicators"></div>
+    </section>
+
+    <section class="view" id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <h2 class="section-h first">Every country, latest readings</h2>
+      <p class="note">Click a column heading to sort, and a country’s name to add it to the Monthly pulse. Each figure shows the period it covers; countries publish on different schedules. Rows you’ve picked are shaded.</p>
+      <div class="controls"><input type="search" id="cmp-search" class="search" placeholder="Find a country" aria-label="Find a country"></div>
+      <div class="scroll"><table class="grid" id="cmp-table" aria-label="Latest indicator readings for every country"></table></div>
+      <p class="note" style="margin-top:12px">Inflation, food and rent figures are 12-month changes in consumer prices. For Canada and the US, the rent column shows shelter inflation from their own statistics agencies. Consumer confidence uses different scales: the OECD index (100 = long-run average) for most countries, Bloomberg Nanos for Canada and the University of Michigan for the US.</p>
     </section>
 
     <section class="view" id="view-long" role="tabpanel" aria-labelledby="tab-long" hidden>
@@ -84,7 +97,7 @@
 
     <section class="view" id="view-about" role="tabpanel" aria-labelledby="tab-about" hidden>
       <h2 class="section-h first">How the numbers update</h2>
-      <p>Figures marked <span class="badge auto">Auto</span> are pulled from the official publishers every weekday afternoon: Statistics Canada, the Bank of Canada, and US figures from the Bureau of Labor Statistics, the Federal Reserve, Freddie Mac and the University of Michigan (through the St. Louis Fed’s FRED service).</p>
+      <p>Figures marked <span class="badge auto">Auto</span> are pulled from the official publishers every weekday afternoon: Statistics Canada, the Bank of Canada, and US figures from the Bureau of Labor Statistics, the Federal Reserve, Freddie Mac and the University of Michigan (through the St. Louis Fed’s FRED service). Every other country’s figures come from the OECD (inflation, food and rent prices, unemployment, house prices, consumer confidence) and the Bank for International Settlements (central bank rates).</p>
       <p>Figures marked <span class="badge manual">By hand</span> have no free official feed (home prices, rents, Canadian consumer confidence) and are updated after each release.</p>
       <p>Each figure links to its source.</p>
       <div id="status"></div>
@@ -94,7 +107,8 @@
         <li>Green changes are better for households, red are worse. A rate hike counts as worse because it raises borrowing costs.</li>
         <li>Canada’s home price is CREA’s national average; the US figure is NAR’s median. Averages run higher than medians.</li>
         <li>Canada’s mortgage rate is the big banks’ posted 5-year rate, which is usually above what borrowers negotiate.</li>
-        <li>Consumer confidence uses a different scale in each country, so compare each country with its own past.</li>
+        <li>Consumer confidence uses different scales: the OECD index (100 = long-run average) for most countries, Bloomberg Nanos for Canada and the University of Michigan for the US. Compare each country with its own past.</li>
+        <li>For countries other than Canada and the US, the rent row is the 12-month change in consumer prices for actual rents, and house prices are the OECD’s 12-month change in residential property prices.</li>
         <li>US 12-month inflation for October 2026 was never published: October 2025 prices weren’t collected during the government shutdown.</li>
       </ul>
 

@@ -109,4 +109,4 @@ export const SERIES = {
 };
 
 // Order of indicators on screen.
-export const ORDER = ['cpi', 'groceries', 'shelter', 'unemp', 'wages', 'policy', 'mortgage', 'home_price', 'rent', 'confidence'];
+export const ORDER = ['cpi', 'groceries', 'shelter', 'unemp', 'wages', 'policy', 'mortgage', 'home_price', 'house_prices', 'rent', 'confidence'];
