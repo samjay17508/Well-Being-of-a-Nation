@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:55:16.817Z",
+ "generated": "2026-12-24T22:21:58.946Z",
  "ok": [
   "Canada/cpi",
   "Canada/groceries",
@@ -28,19 +28,15 @@
   },
   {
    "indicator": "All countries/unemployment",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q: HTTP 500 (after 2 tries)"
+   "error": "AUS…: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/AUS+AUT+BEL+BRA+BGR+CAN+CHE+CHL+CHN+COL+CRI+CZE.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q: HTTP 500 (after 2 tries)"
   },
   {
    "indicator": "All countries/policy rates",
    "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all: HTTP 503 (after 2 tries)"
   },
   {
-   "indicator": "All countries/household spending, newer classification (latest years may be missing)",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.: HTTP 500 (after 2 tries)"
-  },
-  {
    "indicator": "All countries/household budget shares",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A..S1M..C.B6G...XDC....: HTTP 500 (after 2 tries)"
+   "error": "AUS…: https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0/A.AUS+AUT+BEL+BRA+BGR+CAN+CHE+CHL.S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.: HTTP 500 (after 2 tries)"
   }
  ]
 }

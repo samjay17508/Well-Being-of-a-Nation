@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:55:16.817Z",
+ "generated": "2026-12-24T22:21:58.946Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -1593,12 +1593,12 @@
     "pillar": "Housing and rates",
     "unit": "%",
     "better": "down",
-    "value": 7.15,
+    "value": 7.21,
     "display": null,
-    "period": "Dec 17, 2026",
-    "date": "2026-12-17",
-    "prior_value": 7.23,
-    "prior_period": "Dec 10, 2026",
+    "period": "Dec 24, 2026",
+    "date": "2026-12-24",
+    "prior_value": 7.15,
+    "prior_period": "Dec 17, 2026",
     "yoy_pct": null,
     "source": "Freddie Mac PMMS (via FRED)",
     "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
@@ -1700,8 +1700,8 @@
       "value": 7.21
      },
      {
-      "date": "2026-12-17",
-      "value": 7.15
+      "date": "2026-12-24",
+      "value": 7.21
      }
     ],
     "mode": "auto"
