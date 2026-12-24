@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:39:57.114Z",
+ "generated": "2026-12-24T12:43:34.645Z",
  "ok": [
   "Canada/cpi",
   "Canada/groceries",
@@ -15,7 +15,8 @@
   "USA/wages",
   "USA/policy",
   "USA/mortgage",
-  "USA/confidence"
+  "USA/confidence",
+  "OECD/BIS consumer confidence (42 countries)"
  ],
  "kept": [],
  "problems": [
@@ -30,10 +31,6 @@
   {
    "indicator": "All countries/house prices",
    "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI_TARGET@DF_RHPI_TARGET,1.1/COU..Q.RHPI.PA.N.GY..: HTTP 500"
-  },
-  {
-   "indicator": "All countries/consumer confidence",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.CCICP.IX._Z.AA.IX._Z.H: HTTP 500"
   },
   {
    "indicator": "All countries/policy rates",
