@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:55:45.637Z",
+ "generated": "2026-12-24T12:39:57.114Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -641,10 +641,10 @@
     "better": "down",
     "value": 6.19,
     "display": null,
-    "period": "Dec 16, 2026",
-    "date": "2026-12-16",
+    "period": "Dec 23, 2026",
+    "date": "2026-12-23",
     "prior_value": 6.19,
-    "prior_period": "Dec 9, 2026",
+    "prior_period": "Dec 16, 2026",
     "yoy_pct": null,
     "source": "Bank of Canada, chartered bank posted 5-year conventional mortgage rate",
     "source_url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
@@ -746,7 +746,7 @@
       "value": 6.19
      },
      {
-      "date": "2026-12-16",
+      "date": "2026-12-23",
       "value": 6.19
      }
     ],
