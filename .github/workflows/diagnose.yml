@@ -17,16 +17,23 @@ jobs:
           Q='https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/GBR.M.CCICP.IX._Z.AA.IX._Z.H?format=csvfile&startPeriod=2026-06'
           BIG='https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.CCICP.IX._Z.AA.IX._Z.H?format=csvfile&startPeriod=2023-12'
           probe() { : > /tmp/body; code=$(curl -s -m 30 -o /tmp/body -w '%{http_code} exit=%{exitcode}' -A "$2" -H 'Accept: */*' "$1"); echo "$code | UA=$2 | $(head -c 160 /tmp/body | tr '\n' ' ')"; }
+          CPI='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M+Q.N.CPI.PA._T+CP01+CP041.N.GY?format=csvfile&startPeriod=2023-12'
+          CPI1='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M.N.CPI.PA._T.N.GY?format=csvfile&startPeriod=2023-12'
+          CPIG='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/GBR.M.N.CPI.PA._T+CP01.N.GY?format=csvfile&startPeriod=2023-12'
+          LFS='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M?format=csvfile&startPeriod=2023-12'
+          RH='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI_TARGET@DF_RHPI_TARGET,1.1/COU..Q.RHPI.PA.N.GY..?format=csvfile&startPeriod=2022-12'
+          T5='https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.?format=csvfile&startPeriod=1995'
           {
             echo "date: $(date -u)"
-            probe "$Q" "curl/8.5.0"
-            probe "$Q" "wellbeing-app data updater"
-            probe "$Q" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-            probe "$Q" "node"
-            probe "$BIG" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-            probe "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.GB?lastNObservations=1&format=csv" "curl/8.5.0"
-            probe "https://stats.bis.org/api/v1/data/WS_CBPOL/M.GB/all?lastNObservations=1&format=csv" "curl/8.5.0"
-            curl -s -I "$Q" | head -20
+            for u in "$CPI" "$CPI1" "$CPIG" "$LFS" "$RH" "$T5"; do
+              t0=$(date +%s); probe "$u" "curl/8.5.0"; echo "   ($(( $(date +%s) - t0 ))s) $(wc -c < /tmp/body) bytes  ${u:40:90}"
+              sleep 3
+            done
+            echo "--- node fetch"
+            node -e "
+              const u = process.argv[1];
+              (async () => { for (let i=0;i<2;i++){ const t0=Date.now(); const r = await fetch(u, { headers: { 'User-Agent': 'wellbeing-app data updater', Accept: 'text/csv, */*' } }); const t = await r.text(); console.log(r.status, Date.now()-t0+'ms', t.length, t.slice(0,100).replace(/\n/g,' ')); await new Promise(r=>setTimeout(r,3000)); } })();
+            " "$CPI"
           } > diag.txt 2>&1
           cat diag.txt
           exit 0
