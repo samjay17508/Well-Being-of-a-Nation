@@ -1,0 +1,58 @@
+name: Diagnose data services
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/diagnose.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Probe OECD queries
+        run: |
+          cat > /tmp/probe.mjs <<'JS'
+          const B = 'https://sdmx.oecd.org/public/rest/data/';
+          const parse = (t) => { const L = t.trim().split(/\r?\n/); const h = L[0].split(','); return L.slice(1).map(l => { const c = l.split(','); const o = {}; h.forEach((k, i) => o[k] = c[i]); return o; }); };
+          const latestBy = (rows) => { const m = {}; rows.forEach(r => { if (!m[r.REF_AREA] || r.TIME_PERIOD > m[r.REF_AREA]) m[r.REF_AREA] = r.TIME_PERIOD; }); return Object.keys(m).length + ' areas: ' + Object.entries(m).map(([k, v]) => k + ':' + v).sort().join(' '); };
+          const qs = [
+            ['LFS M+Q', 'OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q?format=csvfile&startPeriod=2023-12'],
+            ['LFS M', 'OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M?format=csvfile&startPeriod=2023-12'],
+            ['LFS Q', 'OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.Q?format=csvfile&startPeriod=2023-12'],
+            ['CPI1999 M+Q 3exp', 'OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M+Q.N.CPI.PA._T+CP01+CP041.N.GY?format=csvfile&startPeriod=2023-12'],
+            ['CPI1999 M _T', 'OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M.N.CPI.PA._T.N.GY?format=csvfile&startPeriod=2025-06'],
+            ['CPI2018 M _T', 'OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/.M.N.CPI.PA._T.N.GY?format=csvfile&startPeriod=2025-06'],
+            ['CPI2018 M CP01', 'OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/.M.N.CPI.PA.CP01.N.GY?format=csvfile&startPeriod=2025-06'],
+            ['CPI2018 M CP041', 'OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/.M.N.CPI.PA.CP041.N.GY?format=csvfile&startPeriod=2025-06'],
+            ['T5 1995', 'OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.?format=csvfile&startPeriod=1995'],
+            ['T5A 1995', 'OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.?format=csvfile&startPeriod=1995'],
+            ['T5A 2015', 'OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0/A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.?format=csvfile&startPeriod=2015'],
+            ['T5A any 2020', 'OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0/A..S14..P31DC.....XDC.V.N.?format=csvfile&startPeriod=2020'],
+            ['T14 1995', 'OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1/A..S1M..C.B6G...XDC....?format=csvfile&startPeriod=1995'],
+          ];
+          for (const [label, q] of qs) {
+            const t0 = Date.now();
+            try {
+              const r = await fetch(B + q); const t = await r.text();
+              console.log(`${label}: ${r.status} ${Date.now() - t0}ms ${t.length}B ${r.status === 200 ? latestBy(parse(t)).slice(0, 1500) : t.slice(0, 120)}`);
+            } catch (e) { console.log(label + ': ERR ' + e.message); }
+            await new Promise((r) => setTimeout(r, 3000));
+          }
+          JS
+          node /tmp/probe.mjs > diag.txt 2>&1 || true
+          cat diag.txt
+      - name: Save the result on a separate branch
+        if: always()
+        run: |
+          git config user.name "wellbeing-data-bot"; git config user.email "actions@users.noreply.github.com"
+          cp diag.txt /tmp/diag.txt
+          git checkout -q --orphan diag2
+          git rm -rq --cached . || true
+          cp /tmp/diag.txt diag.txt
+          git add diag.txt
+          git commit -qm "Diagnostic $(date -u +%FT%TZ)"
+          git push -fq origin diag2
