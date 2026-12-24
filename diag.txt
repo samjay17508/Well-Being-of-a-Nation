@@ -1,0 +1,13 @@
+LFS M+Q: 500 908ms 21B Internal server error
+LFS M: 500 806ms 21B Internal server error
+LFS Q: 500 728ms 21B Internal server error
+CPI1999 M+Q 3exp: 500 748ms 21B Internal server error
+CPI1999 M _T: 500 735ms 21B Internal server error
+CPI2018 M _T: 500 899ms 21B Internal server error
+CPI2018 M CP01: 500 443ms 21B Internal server error
+CPI2018 M CP041: 500 653ms 21B Internal server error
+T5 1995: 500 789ms 21B Internal server error
+T5A 1995: 500 829ms 21B Internal server error
+T5A 2015: 500 767ms 21B Internal server error
+T5A any 2020: 404 601ms 14B NoResultsFound
+T14 1995: 500 756ms 21B Internal server error
