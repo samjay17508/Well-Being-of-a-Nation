@@ -67,6 +67,24 @@ async function oecd(flow, key, params, mockName) {
   return parseCsv(text).filter((r) => r.OBS_VALUE !== '' && r.OBS_VALUE != null && !isNaN(+r.OBS_VALUE));
 }
 
+
+// Large all-country queries are often refused (HTTP 500) when sent from
+// GitHub's machines, so ask for a few countries at a time. A chunk that fails
+// is reported; the call fails only if every chunk does.
+const CODES = Object.keys(COUNTRIES);
+async function oecdChunked(flow, keyFor, params, mockName, status, label, size = 8) {
+  const rows = []; const errs = [];
+  for (let i = 0; i < CODES.length; i += size) {
+    const part = CODES.slice(i, i + size);
+    try {
+      const got = await oecd(flow, keyFor(part.join('+')), params, mockName);
+      rows.push(...got.filter((r) => part.includes(r.REF_AREA)));
+    } catch (e) { errs.push(`${part[0]}…: ${e.message || e}`); }
+  }
+  if (!rows.length) throw new Error(errs[0] || 'no rows');
+  if (errs.length) status.problems.push({ indicator: `Some countries/${label}`, error: `${errs.length} of ${Math.ceil(CODES.length / size)} groups refused; first: ${errs[0]}` });
+  return rows;
+}
 const yearsAgo = (n) => { const d = new Date(); d.setUTCFullYear(d.getUTCFullYear() - n); return d.toISOString().slice(0, 7); };
 
 // ---------- periods ----------
@@ -171,7 +189,7 @@ export async function worldPulse(status) {
   });
 
   await attempt('unemployment', async () => {
-    const rows = await oecd('OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0', '.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q', `startPeriod=${yearsAgo(3)}`, 'oecd-unemp.csv');
+    const rows = await oecdChunked('OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0', (a) => `${a}.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q`, `startPeriod=${yearsAgo(2)}`, 'oecd-unemp.csv', status, 'unemployment', 12);
     let n = 0;
     byCountry(rows).forEach((list, code) => { const rec = record(preferMonthly(list), META.unemp, { maxAgeMonths: 8 }); if (rec) { put(code, 'unemp', rec); n++; } });
     return n;
@@ -236,7 +254,7 @@ export async function worldPulse(status) {
 // and transport, from the OECD national accounts, for every country and year
 // available since 1995.
 export async function worldBudget(status) {
-  const start = 'startPeriod=1995';
+  const start = 'startPeriod=2000';
   const cats = { CP01: 'food', CP04: 'housing', CP06: 'health', CP07: 'transport', _T: 'total' };
   const spend = {}; // code -> year -> {food,...,src}
   const add = (rows, src) => rows.forEach((r) => {
@@ -246,13 +264,14 @@ export async function worldBudget(status) {
     slot[cats[r.EXPENDITURE]] = +r.OBS_VALUE * 10 ** (+r.UNIT_MULT || 0);
   });
   try {
-    add(await oecd('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0', 'A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.', start, 'oecd-t5.csv'), 'c1999');
+    const spendKey = (a) => `A.${a}.S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.`;
+    add(await oecdChunked('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0', spendKey, start, 'oecd-t5.csv', status, 'household spending'), 'c1999');
     try {
-      add(await oecd('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0', 'A..S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.', start, 'oecd-t5a.csv'), 'c2018');
+      add(await oecdChunked('OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5A_T501,2.0', spendKey, start, 'oecd-t5a.csv', status, 'household spending, newer classification'), 'c2018');
     } catch (e) {
       status.problems.push({ indicator: 'All countries/household spending, newer classification (latest years may be missing)', error: String(e.message || e) });
     }
-    const inc = await oecd('OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1', 'A..S1M..C.B6G...XDC....', start, 'oecd-t14.csv');
+    const inc = await oecdChunked('OECD.SDD.NAD,DSD_NASEC10@DF_TABLE14,1.1', (a) => `A.${a}.S1M..C.B6G...XDC....`, start, 'oecd-t14.csv', status, 'household income');
     const income = {};
     inc.forEach((r) => { if (COUNTRIES[r.REF_AREA]) (income[r.REF_AREA] ||= {})[r.TIME_PERIOD] = +r.OBS_VALUE * 10 ** (+r.UNIT_MULT || 0); });
 
