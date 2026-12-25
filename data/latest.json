@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T22:21:58.946Z",
+ "generated": "2026-12-25T01:53:00.514Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -844,7 +844,7 @@
       "value": -2.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "rent": {
     "label": "Average asking rent (all units)",
@@ -1798,7 +1798,7 @@
       "value": 2.9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "rent": {
     "label": "Median rent (Apartment List)",
@@ -2052,7 +2052,7 @@
       "value": 31.9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -2170,7 +2170,7 @@
       "value": 31.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "Australia": {
@@ -2266,7 +2266,7 @@
       "value": 4.9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -2360,7 +2360,7 @@
       "value": 3.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -2554,7 +2554,7 @@
       "value": 5.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -2748,7 +2748,7 @@
       "value": 2.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -2986,7 +2986,7 @@
       "value": 4.8
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -3060,7 +3060,7 @@
       "value": 5.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -3250,7 +3250,7 @@
       "value": 5.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -3488,7 +3488,7 @@
       "value": 0.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -3606,7 +3606,7 @@
       "value": -3.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -3680,7 +3680,7 @@
       "value": -5.9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -3918,7 +3918,7 @@
       "value": 6.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -4036,7 +4036,7 @@
       "value": 8.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -4154,7 +4154,7 @@
       "value": 5.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month, existing homes)",
@@ -4228,7 +4228,7 @@
       "value": 9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -4538,7 +4538,7 @@
       "value": 14.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "Czechia": {
@@ -4614,7 +4614,7 @@
       "value": 8.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -4808,7 +4808,7 @@
       "value": 9.4
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -5002,7 +5002,7 @@
       "value": 5.8
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -5316,7 +5316,7 @@
       "value": 4.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "Finland": {
@@ -5392,7 +5392,7 @@
       "value": -2.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -5582,7 +5582,7 @@
       "value": 0.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -5820,7 +5820,7 @@
       "value": 2.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -5938,7 +5938,7 @@
       "value": 0.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -6056,7 +6056,7 @@
       "value": 2.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -6130,7 +6130,7 @@
       "value": 0.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -6328,7 +6328,7 @@
       "value": 4.8
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -6522,7 +6522,7 @@
       "value": 10.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -6720,7 +6720,7 @@
       "value": 1.9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "India": {
@@ -6840,7 +6840,7 @@
       "value": 6.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -6910,7 +6910,7 @@
       "value": 4.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -7148,7 +7148,7 @@
       "value": 3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month, new homes)",
@@ -7222,7 +7222,7 @@
       "value": 0.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -7420,7 +7420,7 @@
       "value": 5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -7658,7 +7658,7 @@
       "value": 1.4
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -7776,7 +7776,7 @@
       "value": -0.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -7894,7 +7894,7 @@
       "value": 3.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -7968,7 +7968,7 @@
       "value": -1.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -8166,7 +8166,7 @@
       "value": 4
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -8360,7 +8360,7 @@
       "value": 4.4
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -8558,7 +8558,7 @@
       "value": 9
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -8756,7 +8756,7 @@
       "value": 16.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -8950,7 +8950,7 @@
       "value": -2.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -9148,7 +9148,7 @@
       "value": 7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -9342,7 +9342,7 @@
       "value": 4.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -9524,7 +9524,7 @@
       "value": 3.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -9586,7 +9586,7 @@
       "value": 1.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -9648,7 +9648,7 @@
       "value": 0.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -9718,7 +9718,7 @@
       "value": -0.8
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -9912,7 +9912,7 @@
       "value": 4.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "Poland": {
@@ -9988,7 +9988,7 @@
       "value": 6.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -10182,7 +10182,7 @@
       "value": 16.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -10372,7 +10372,7 @@
       "value": 13.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    }
   },
   "Slovakia": {
@@ -10448,7 +10448,7 @@
       "value": 13.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -10642,7 +10642,7 @@
       "value": 9.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -11000,7 +11000,7 @@
       "value": 2.7
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -11118,7 +11118,7 @@
       "value": 0.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -11236,7 +11236,7 @@
       "value": 1.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month, existing homes)",
@@ -11310,7 +11310,7 @@
       "value": 2.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -11504,7 +11504,7 @@
       "value": 12.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -11698,7 +11698,7 @@
       "value": 4.8
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -11896,7 +11896,7 @@
       "value": 3.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -12090,7 +12090,7 @@
       "value": 25.2
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
@@ -12328,7 +12328,7 @@
       "value": 3.6
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "groceries": {
     "label": "Food inflation (12-month)",
@@ -12446,7 +12446,7 @@
       "value": 1.5
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "shelter": {
     "label": "Rent inflation (12-month, CPI actual rentals)",
@@ -12564,7 +12564,7 @@
       "value": 4.1
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "house_prices": {
     "label": "House price growth (12-month)",
@@ -12642,7 +12642,7 @@
       "value": 1.3
      }
     ],
-    "mode": "auto"
+    "mode": "stale"
    },
    "confidence": {
     "label": "Consumer confidence (OECD, 100 = long-run average)",
