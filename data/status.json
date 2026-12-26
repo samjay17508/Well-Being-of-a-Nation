@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T01:48:47.622Z",
+ "generated": "2026-12-26T17:54:31.906Z",
  "ok": [
   "Canada/cpi",
   "Canada/groceries",
@@ -16,27 +16,96 @@
   "USA/policy",
   "USA/mortgage",
   "USA/confidence",
-  "OECD/BIS consumer prices (14 countries)",
-  "OECD/BIS house prices (43 countries)",
-  "OECD/BIS consumer confidence (42 countries)"
+  "OECD/BIS consumer confidence (42 countries)",
+  "OECD figures from the saved hand download (143 series)",
+  "OECD household budget shares (kept, 0 days old)"
  ],
- "kept": [],
+ "kept": [
+  "Canada/house_prices",
+  "USA/house_prices",
+  "Argentina/cpi",
+  "Argentina/groceries",
+  "Austria/house_prices",
+  "Belgium/house_prices",
+  "Brazil/cpi",
+  "Brazil/house_prices",
+  "Chile/house_prices",
+  "China/cpi",
+  "China/groceries",
+  "China/house_prices",
+  "Colombia/cpi",
+  "Colombia/groceries",
+  "Colombia/shelter",
+  "Colombia/house_prices",
+  "Croatia/house_prices",
+  "Czechia/house_prices",
+  "Denmark/house_prices",
+  "Estonia/house_prices",
+  "European Union/house_prices",
+  "Finland/house_prices",
+  "France/house_prices",
+  "Germany/cpi",
+  "Germany/groceries",
+  "Germany/shelter",
+  "Germany/house_prices",
+  "Greece/house_prices",
+  "Hungary/house_prices",
+  "Iceland/house_prices",
+  "India/cpi",
+  "India/house_prices",
+  "Indonesia/cpi",
+  "Indonesia/house_prices",
+  "Ireland/house_prices",
+  "Israel/cpi",
+  "Israel/groceries",
+  "Israel/shelter",
+  "Israel/house_prices",
+  "Italy/house_prices",
+  "Japan/house_prices",
+  "Latvia/house_prices",
+  "Lithuania/house_prices",
+  "Luxembourg/house_prices",
+  "Mexico/house_prices",
+  "Netherlands/house_prices",
+  "New Zealand/cpi",
+  "New Zealand/groceries",
+  "New Zealand/shelter",
+  "New Zealand/house_prices",
+  "Norway/house_prices",
+  "Poland/house_prices",
+  "Portugal/house_prices",
+  "Russia/house_prices",
+  "Slovakia/house_prices",
+  "Slovenia/house_prices",
+  "South Korea/cpi",
+  "South Korea/groceries",
+  "South Korea/shelter",
+  "South Korea/house_prices",
+  "Spain/house_prices",
+  "Sweden/house_prices",
+  "Switzerland/house_prices",
+  "Türkiye/house_prices",
+  "United Kingdom/cpi",
+  "United Kingdom/groceries",
+  "United Kingdom/shelter",
+  "United Kingdom/house_prices"
+ ],
  "problems": [
   {
-   "indicator": "All countries/consumer prices (one of two OECD price datasets)",
-   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/.M+Q.N.CPI.PA._T+CP01+CP041.N.GY: HTTP 500 (after 2 tries)"
+   "indicator": "All countries/consumer prices",
+   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M+Q.N.CPI.PA._T+CP01+CP041.N.GY: HTTP 500 (after 2 tries)"
   },
   {
    "indicator": "All countries/unemployment",
    "error": "AUS…: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/AUS+AUT+BEL+BRA+BGR+CAN+CHE+CHL+CHN+COL+CRI+CZE.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M+Q: HTTP 500 (after 2 tries)"
   },
   {
-   "indicator": "All countries/policy rates",
-   "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all: HTTP 503 (after 2 tries)"
+   "indicator": "All countries/house prices",
+   "error": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI_TARGET@DF_RHPI_TARGET,1.1/COU..Q.RHPI.PA.N.GY..: HTTP 500 (after 2 tries)"
   },
   {
-   "indicator": "All countries/household budget shares",
-   "error": "AUS…: https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE5_T501,1.0/A.AUS+AUT+BEL+BRA+BGR+CAN+CHE+CHL.S14..P31DC...CP01+CP04+CP06+CP07+_T.XDC.V.N.: HTTP 500 (after 2 tries)"
+   "indicator": "All countries/policy rates",
+   "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all: HTTP 503 (after 2 tries)"
   }
  ]
 }
