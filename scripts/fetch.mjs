@@ -8,6 +8,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { SERIES, ORDER } from './series.mjs';
 import { worldPulse, worldBudget } from './world.mjs';
+import { COUNTRIES } from './countries.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const path = (p) => new URL(p, ROOT);
@@ -198,6 +199,8 @@ async function main() {
     if (budget) await writeFile(path('data/budget_world.json'), JSON.stringify(budget) + '\n');
   } else status.ok.push(`OECD household budget shares (kept, ${Math.floor(budgetAge)} days old)`);
 
+  // Country codes by name, so pages can match these figures with the budget file.
+  out.codes = Object.fromEntries(Object.entries(COUNTRIES).map(([code, c]) => [c.name, code]));
   await writeFile(path('data/latest.json'), JSON.stringify(out, null, 1) + '\n');
   await writeFile(path('data/status.json'), JSON.stringify(status, null, 1) + '\n');
   console.log(`ok: ${status.ok.length}  kept: ${status.kept.length}  problems: ${status.problems.length}`);

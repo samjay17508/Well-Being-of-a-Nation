@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare countries · Well-Being of a Nation</title>
+<meta name="description" content="Every country side by side: inflation, unemployment, rates, house prices and confidence, plus where household income goes.">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Well-Being">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Well-Being of a Nation</h1>
+      <p class="updated" id="updated">Loading…</p>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a class="tablink" href="index.html#pulse">Monthly pulse</a>
+      <a class="tablink" href="compare.html" aria-current="page">Compare countries</a>
+      <a class="tablink" href="country.html">Country profile</a>
+      <a class="tablink" href="index.html#long">Long view</a>
+      <a class="tablink" href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rank">
+      <h2 class="section-h first">Rank every country</h2>
+      <p class="note">Pick a measure to line up every country that reports it. Monthly readings are the latest each country has published; budget shares are each country’s latest year. Tap a country to open its profile.</p>
+      <div class="controls">
+        <label for="r-measure">Measure</label>
+        <select id="r-measure"></select>
+        <label><input type="checkbox" id="r-agg"> Include euro area and EU</label>
+      </div>
+      <p class="note" id="r-desc"></p>
+      <div class="chart tall" id="r-bars"></div>
+    </section>
+
+    <section id="table">
+      <h2 class="section-h">Every country side by side</h2>
+      <p class="note">Click a column heading to sort. Green and red show whether the latest change was better or worse for households. Each monthly figure shows the period it covers.</p>
+      <div class="controls"><input type="search" id="t-search" class="search" placeholder="Find a country" aria-label="Find a country"></div>
+      <div class="scroll"><table class="grid" id="t-grid" aria-label="Latest readings and household budget shares for every country"></table></div>
+    </section>
+
+    <section id="budget">
+      <h2 class="section-h">Where household income goes</h2>
+      <p class="note">Each bar is a country’s household disposable income in its latest year, split into the four big essentials, everything else households buy, and what they save. These are whole-country averages from the OECD national accounts, not the median household.</p>
+      <div class="controls">
+        <label for="b-sort">Sort by</label>
+        <select id="b-sort">
+          <option value="left">Left after the four essentials</option>
+          <option value="housing">Housing</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="health">Health</option>
+          <option value="saved">Saved</option>
+          <option value="name">Country name</option>
+        </select>
+      </div>
+      <div class="legend" id="b-legend"></div>
+      <div class="chart tall" id="b-bars"></div>
+    </section>
+
+    <section id="notes">
+      <h2 class="section-h">Reading these figures</h2>
+      <ul class="plain">
+        <li>Inflation, food and rent figures are 12-month changes in consumer prices. For Canada and the US the rent column is shelter inflation from their own statistics agencies; elsewhere it is the change in actual rents.</li>
+        <li>Consumer confidence is ranked only for countries on the OECD’s scale (100 = long-run average). Canada (Bloomberg Nanos) and the US (University of Michigan) use their own scales, so they appear in the table but not in that ranking.</li>
+        <li>Budget shares come from household spending by purpose and household gross disposable income in the OECD national accounts. Housing includes rent, the imputed rent of owner-occupied homes, water, power and heating.</li>
+        <li>Health counts only what households themselves spend. In the US that includes care paid through Medicare and Medicaid, which is why its health share is so high.</li>
+        <li>Spending is measured inside each country’s borders, so tourist spending can push it above income: that is why a few countries, such as Greece and Croatia, show negative saving.</li>
+        <li>Figures marked “last known” come from an earlier update because the latest request to the publisher failed.</li>
+      </ul>
+    </section>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="common.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

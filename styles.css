@@ -140,3 +140,25 @@ table.grid td button.linky { font: inherit; background: none; border: 0; padding
 .lede p { font-size: 1.05rem; line-height: 1.55; max-width: 68ch; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
 .chart.short { min-height: 180px; }
 .chart.tall { min-height: 0; }
+
+/* ---------- compare and country pages ---------- */
+.picker { margin-top: 18px; }
+.country-h { font-family: var(--serif); font-weight: 600; font-size: 2rem; margin: 18px 0 6px; letter-spacing: -0.01em; }
+.mcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.mcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mcard .big { font-size: 1.9rem; }
+.mtop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mother { font-variant-numeric: tabular-nums; font-size: 1rem; text-align: right; }
+.mcard .chg { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.mcard .small a { color: inherit; }
+.mchart { margin-top: 6px; min-height: 130px; }
+.mchart svg { display: block; overflow: visible; }
+.mchart text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.mchart .tick line { stroke: var(--line); }
+.mchart .domain { stroke: var(--line); }
+.swatch.dashed { width: 18px; height: 0; border-top: 2px dashed; background: none; border-radius: 0; }
+table.grid thead th.grp { cursor: default; text-align: left; color: var(--ink); font-size: 0.78rem; border-bottom: 0; padding-bottom: 0; }
+table.grid th.start, table.grid td.start { border-left: 1px solid var(--line); }
+table.grid td a.linky { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.chart.empty { min-height: 0; color: var(--muted); font-size: 0.9rem; }
+.mcard .warn { color: var(--ink); font-style: italic; }

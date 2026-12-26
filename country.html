@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Country profile · Well-Being of a Nation</title>
+<meta name="description" content="One country in depth: the latest cost-of-living, jobs and housing readings with their trends, and where household income has gone since 2000.">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Well-Being">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Well-Being of a Nation</h1>
+      <p class="updated" id="updated">Loading…</p>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a class="tablink" href="index.html#pulse">Monthly pulse</a>
+      <a class="tablink" href="compare.html">Compare countries</a>
+      <a class="tablink" href="country.html" aria-current="page">Country profile</a>
+      <a class="tablink" href="index.html#long">Long view</a>
+      <a class="tablink" href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="controls picker">
+      <label for="c-country">Country</label>
+      <select id="c-country"></select>
+      <label for="c-compare">Compared with</label>
+      <select id="c-compare"><option value="">No comparison</option></select>
+    </div>
+    <h2 class="country-h" id="c-name"></h2>
+    <div class="lede" id="c-lede"></div>
+
+    <section id="metrics">
+      <h2 class="section-h">Latest readings and their trends</h2>
+      <p class="note">Each chart shows up to the last two years of readings. Green and red show whether the latest change was better or worse for households.</p>
+      <div class="legend" id="m-legend"></div>
+      <div class="mcards" id="m-cards"></div>
+    </section>
+
+    <section id="budget">
+      <h2 class="section-h">Household budget</h2>
+      <p class="note">Where household disposable income goes, from the OECD national accounts: whole-country averages, not the median household.</p>
+      <div class="legend" id="b-legend"></div>
+      <div class="chart short" id="b-bars"></div>
+      <h3 class="section-h">The budget over time</h3>
+      <p class="note">Each essential as a share of household disposable income, and what is left after all four, every year since 2000 that the OECD has figures for.</p>
+      <div class="legend" id="t-legend"></div>
+      <div class="chart" id="t-chart"></div>
+    </section>
+
+    <section id="canada" hidden>
+      <h2 class="section-h">Canada in detail: what’s left of a median paycheque</h2>
+      <p class="note">From the 1990–2025 workbook: the median household’s take-home pay each month, less its four biggest expenses. Housing is either the average 1-bedroom rent or a new mortgage on the average home at that year’s 5-year fixed rate with 20% down. 2025 is a partial year.</p>
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="Household">
+          <button type="button" data-mode="rent" aria-pressed="true">Renting a 1-bedroom</button>
+          <button type="button" data-mode="buy" aria-pressed="false">Buying the average home</button>
+        </div>
+        <label for="k-year">Year</label> <select id="k-year"></select>
+        <label for="k-base">Compared with</label> <select id="k-base"></select>
+      </div>
+      <div class="lede" id="k-lede"></div>
+      <div class="legend" id="k-legend"></div>
+      <div class="chart short" id="k-bars"></div>
+      <div class="scroll"><table class="grid" id="k-table" aria-label="Monthly budget for the two years compared"></table></div>
+      <h3 class="section-h">35 years of the monthly budget</h3>
+      <p class="note">Each column is one year’s take-home pay, split into the same five parts. The two years you picked are outlined.</p>
+      <div class="chart" id="k-cols"></div>
+      <h3 class="section-h">Money left each month, adjusted for prices</h3>
+      <p class="note">In 2002 dollars (left over ÷ consumer price index × 100), so years compare fairly.</p>
+      <div class="legend" id="k-real-legend"></div>
+      <div class="chart" id="k-real"></div>
+    </section>
+
+    <section id="notes">
+      <h2 class="section-h">Reading these figures</h2>
+      <ul class="plain">
+        <li>Canada and the US use their own official sources (Statistics Canada, the Bank of Canada, the BLS, the Federal Reserve, Freddie Mac, the University of Michigan). Other countries use the OECD and the Bank for International Settlements.</li>
+        <li>Housing in the budget includes rent, the imputed rent of owner-occupied homes, water, power and heating. Health counts only what households pay themselves; in the US that includes care paid through Medicare and Medicaid.</li>
+        <li>Consumer confidence scales differ: the OECD index (100 = long-run average) for most countries, Bloomberg Nanos for Canada and the University of Michigan for the US. Compare each country with its own past.</li>
+        <li>Figures marked “last known” come from an earlier update because the latest request to the publisher failed.</li>
+      </ul>
+    </section>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="common.js"></script>
+<script src="country.js"></script>
+</body>
+</html>

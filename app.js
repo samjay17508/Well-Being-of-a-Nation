@@ -319,64 +319,11 @@
   }
 
   // ---------- compare countries ----------
-  const CMP = [['cpi', 'Inflation'], ['groceries', 'Food'], ['shelter', 'Rent / shelter'], ['unemp', 'Unemployment'], ['policy', 'Policy rate'], ['house_prices', 'House prices'], ['confidence', 'Confidence']];
-  const cmpState = { key: 'cpi', dir: -1, q: '' };
-  function renderCompare() {
-    const tbl = $('#cmp-table');
-    tbl.replaceChildren();
-    const thead = el('thead'); const htr = el('tr');
-    const head = (key, label) => {
-      const th = el('th', null, label);
-      th.tabIndex = 0;
-      if (cmpState.key === key) { th.setAttribute('aria-sort', cmpState.dir < 0 ? 'descending' : 'ascending'); th.textContent = label + (cmpState.dir < 0 ? ' ▼' : ' ▲'); }
-      const go = () => { if (cmpState.key === key) cmpState.dir *= -1; else { cmpState.key = key; cmpState.dir = key === 'name' ? 1 : -1; } renderCompare(); };
-      th.addEventListener('click', go);
-      th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      return th;
-    };
-    htr.append(head('name', 'Country'), ...CMP.map(([k, l]) => head(k, l)));
-    thead.append(htr);
-    const q = cmpState.q.trim().toLowerCase();
-    let names = countries().filter((c) => !q || c.toLowerCase().includes(q));
-    const val = (c, k) => { const r = state.latest.countries[c][k]; return r ? r.value : null; };
-    names.sort((a, b) => {
-      if (cmpState.key === 'name') return cmpState.dir * a.localeCompare(b);
-      const va = val(a, cmpState.key), vb = val(b, cmpState.key);
-      if (va == null && vb == null) return a.localeCompare(b);
-      if (va == null) return 1; if (vb == null) return -1;
-      return cmpState.dir * (va - vb);
-    });
-    const tbody = el('tbody');
-    names.forEach((c) => {
-      const tr = el('tr');
-      if (state.selected.has(c)) tr.className = 'picked';
-      const nm = el('td');
-      const btn = el('button', 'linky', c);
-      btn.title = state.selected.has(c) ? 'Shown on the Monthly pulse' : 'Add to the Monthly pulse';
-      btn.addEventListener('click', () => { state.selected.add(c); saveSelection(); renderPulse(); renderCompare(); history.replaceState(null, '', '#pulse'); show('pulse'); window.scrollTo(0, 0); });
-      nm.append(btn);
-      tr.append(nm);
-      CMP.forEach(([k]) => {
-        const r = state.latest.countries[c][k];
-        const td = el('td');
-        if (!r) { td.append(el('span', 'flat', '—')); tr.append(td); return; }
-        const ch = change(r);
-        const v = el('span', ch && ch.verdict === 'worse' ? 'bad' : ch && ch.verdict === 'better' ? 'good' : '', fmtValue(r));
-        td.append(v, el('span', 'per', (r.mode === 'stale' ? 'last known · ' : '') + r.period));
-        td.title = `${r.label} · ${r.period}${ch ? ` · ${ch.v > 0 ? '+' : ''}${ch.v}${ch.unit} ${ch.against} (${ch.verdict})` : ''} · ${r.source}`;
-        tr.append(td);
-      });
-      tbody.append(tr);
-    });
-    tbl.append(thead, tbody);
-  }
-
   // ---------- navigation ----------
   function show(view) {
     document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === view));
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + view; });
     if (view === 'long' && state.annual) { renderTiles(); renderChart(); }
-    if (view === 'compare' && state.latest) renderCompare();
     tip().hidden = true;
   }
 
@@ -386,7 +333,6 @@
       show(b.dataset.view);
     }));
     $('#lr-metric').addEventListener('change', (e) => { state.metric = e.target.value; renderChart(); });
-    $('#cmp-search').addEventListener('input', (e) => { cmpState.q = e.target.value; renderCompare(); });
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) > 30 && !$('#view-long').hidden) { w = window.innerWidth; renderChart(); } });
     window.addEventListener('scroll', () => { tip().hidden = true; }, { passive: true });
@@ -403,7 +349,8 @@
         renderPulse();
         renderStatus();
         const v = (location.hash || '#pulse').slice(1);
-        show(['pulse', 'compare', 'long', 'about'].includes(v) ? v : 'pulse');
+        if (v === 'compare') { location.replace('compare.html'); return; }
+        show(['pulse', 'long', 'about'].includes(v) ? v : 'pulse');
       })
       .catch((e) => { $('#updated').textContent = 'Couldn’t load the figures. Check your connection and reopen the app.'; console.error(e); });
 

@@ -246,6 +246,45 @@ export async function worldPulse(status) {
     return n;
   });
 
+  // Fill gaps from figures fetched through a home browser (data/oecd_seed.txt)
+  // when the OECD refused GitHub's request. A seed series is used only if it is
+  // newer than what came back live, and only while it is recent enough.
+  try {
+    const seed = parseSeed(await readFile(new URL('../data/oecd_seed.txt', import.meta.url), 'utf8'));
+    const ids = { LFS: { '': 'unemp' }, CPI: { _T: 'cpi', CP01: 'groceries', CP041: 'shelter' } };
+    let used = 0;
+    for (const s of seed) {
+      const id = ids[s.section]?.[s.item];
+      if (!id || !COUNTRIES[s.area]) continue;
+      const rec = record(s.points, { ...META[id], source: META[id].source + ' (saved Dec 26)' }, { maxAgeMonths: 8 });
+      if (!rec) continue;
+      const have = out[COUNTRIES[s.area].name]?.[id];
+      if (have && have.date >= rec.date) continue;
+      put(s.area, id, rec); used++;
+    }
+    if (used) status.ok.push(`OECD figures from the saved hand download (${used} series)`);
+  } catch (e) { if (e.code !== 'ENOENT') status.problems.push({ indicator: 'All countries/saved OECD figures', error: String(e.message || e) }); }
+
+  return out;
+}
+
+function parseSeed(text) {
+  const out = []; let section = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (/^[A-Z]+$/.test(line)) { section = line; continue; }
+    const [key, freq, first, vals] = line.split('|');
+    const [area, item = ''] = key.split('/');
+    const values = vals.split(',').map(Number);
+    let y, k;
+    if (freq === 'M') { [y, k] = first.split('-').map(Number); } else { y = +first.slice(0, 4); k = +first.slice(-1); }
+    const points = values.map((value, i) => {
+      if (freq === 'M') { const m = (k - 1 + i); return { period: `${y + Math.floor(m / 12)}-${String(m % 12 + 1).padStart(2, '0')}`, value }; }
+      const q = (k - 1 + i); return { period: `${y + Math.floor(q / 4)}-Q${q % 4 + 1}`, value };
+    });
+    out.push({ section, area, item, points });
+  }
   return out;
 }
 
