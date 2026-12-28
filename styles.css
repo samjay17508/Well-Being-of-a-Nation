@@ -162,3 +162,15 @@ table.grid th.start, table.grid td.start { border-left: 1px solid var(--line); }
 table.grid td a.linky { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
 .chart.empty { min-height: 0; color: var(--muted); font-size: 0.9rem; }
 .mcard .warn { color: var(--ink); font-style: italic; }
+
+/* ---------- Country Trend ---------- */
+#ks-tiles .card .big, #lv-tiles .card .big { font-size: 1.7rem; }
+ul.changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+ul.changes li { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--s1); border-radius: 6px; padding: 10px 14px; line-height: 1.45; }
+ul.changes b.good { color: var(--good); }
+ul.changes b.bad { color: var(--bad); }
+table.grid.compact { font-size: 0.86rem; }
+table.grid.compact th, table.grid.compact td { padding: 7px 7px; }
+table.grid.compact th .per { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; }
+body.wide .app { max-width: 1320px; }
+table.grid.compact thead th { white-space: normal; min-width: 58px; }

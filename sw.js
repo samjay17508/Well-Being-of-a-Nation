@@ -1,9 +1,8 @@
 // Offline support: the app shell is cached; figures are fetched fresh when
 // online and fall back to the last copy when offline.
-const SHELL = 'wb-shell-v4';
+const SHELL = 'wb-shell-v5';
 const DATA = 'wb-data';
-const FILES = ['./', 'index.html', 'compare.html', 'country.html', 'budget.html', 'styles.css', 'app.js', 'common.js', 'compare.js', 'country.js', 'vendor/d3.min.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const FILES = ['./', 'index.html', 'trend.html', 'compare.html', 'country.html', 'budget.html', 'styles.css', 'common.js', 'summary.js', 'trend.js', 'vendor/d3.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

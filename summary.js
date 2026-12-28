@@ -1,12 +1,14 @@
-/* Compare countries page. */
+/* Summary tab: every country's major indicators and household budget. */
 (function () {
   'use strict';
   const { $, el, col, onCol, pct1, fmt, change, comparableConfidence, showTip, hideTip, swatchItem, load, countryIndex, budgetLatest, METRICS, PARTS } = window.WB;
 
   const S = { idx: null, latest: null, budget: null, measure: 'cpi', agg: false, sortKey: 'cpi', sortDir: -1, q: '', bsort: 'left' };
   const TABLE_METRICS = ['cpi', 'groceries', 'shelter', 'unemp', 'policy', 'house_prices', 'confidence'];
-  const BUDGET_COLS = [['housing', 'Housing'], ['food', 'Food'], ['transport', 'Transport'], ['health', 'Health'], ['left', 'Left after essentials']];
-  const profile = (code) => `country.html#${encodeURIComponent(code)}`;
+  const BUDGET_COLS = [['housing', 'Housing'], ['food', 'Food'], ['transport', 'Transport'], ['health', 'Health'], ['left', 'Left over']];
+  const profile = (code) => `trend.html#${encodeURIComponent(code)}`;
+  // Links from the old one-page layout
+  if (location.hash === '#long') location.replace('trend.html#CAN');
 
   // ---------- measure list ----------
   function measures() {
@@ -27,7 +29,7 @@
     const groups = {};
     measures().forEach((m) => { (groups[m.group] ||= []).push(m); });
     sel.replaceChildren(...Object.entries(groups).map(([g, ms]) => { const og = document.createElement('optgroup'); og.label = g; ms.forEach((m) => og.append(new Option(m.label, m.key))); return og; }));
-    const want = location.hash.slice(1);
+    const want = decodeURIComponent(location.hash.slice(1));
     if (want && [...sel.options].some((o) => o.value === want)) S.measure = want;
     else if (![...sel.options].some((o) => o.value === S.measure)) S.measure = sel.options[0].value;
     sel.value = S.measure;
@@ -94,7 +96,7 @@
           const nodes = [el('b', null, r.name), el('div', null, `${r.label} · ${r.sub}`)];
           if (r.rec) { const ch = change(r.rec); if (ch) nodes.push(el('div', 'small', `${ch.v > 0 ? '+' : ''}${ch.v} pts vs ${ch.against} (${ch.verdict})`)); nodes.push(el('div', 'small', r.rec.source)); }
           if (r.b) PARTS.forEach(([l, kk]) => nodes.push(el('div', 'small', `${l}: ${pct1(r.b[kk])}`)));
-          nodes.push(el('div', 'small', 'Tap to open the country profile'));
+          nodes.push(el('div', 'small', 'Tap to see its trends over time'));
           showTip(ev, nodes);
         })
         .on('pointerleave', hideTip)
@@ -112,7 +114,9 @@
     const g1 = el('tr');
     g1.append(el('th', 'grp', ''));
     const gm = el('th', 'grp', 'Latest monthly readings'); gm.colSpan = TABLE_METRICS.length; g1.append(gm);
-    if (S.budget) { const gb = el('th', 'grp', 'Household budget, share of disposable income'); gb.colSpan = BUDGET_COLS.length + 1; g1.append(gb); }
+    const yc = {}; Object.values(S.idx).forEach((c) => { const bl = budgetLatest(c); if (bl) yc[bl.year] = (yc[bl.year] || 0) + 1; });
+    const usualYear = +(Object.entries(yc).sort((a, b) => b[1] - a[1])[0] || [0])[0];
+    if (S.budget) { const gb = el('th', 'grp start', `Household budget, % of disposable income (${usualYear})`); gb.colSpan = BUDGET_COLS.length; g1.append(gb); }
     const htr = el('tr');
     const head = (key, label, cls) => {
       const th = el('th', cls || null, label);
@@ -123,9 +127,20 @@
       th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       return th;
     };
+    // the period most countries report for each monthly column goes in its heading;
+    // a cell shows its own period only when it differs
+    const usual = {};
+    TABLE_METRICS.forEach((id) => {
+      const n = {}; Object.values(S.idx).forEach((c) => { const r = c.recs && c.recs[id]; if (r) n[r.period] = (n[r.period] || 0) + 1; });
+      usual[id] = Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    });
     htr.append(head('name', 'Country'));
-    cols.forEach((c, i) => htr.append(head(c.key, c.label, c.key.startsWith('b:') && c.key === 'b:housing' ? 'start' : null)));
-    if (S.budget) htr.append(el('th', null, 'Year'));
+    cols.forEach((c) => {
+      const th = head(c.key, c.label, c.key === 'b:housing' ? 'start' : null);
+      const id = c.key.slice(2);
+      if (c.key.startsWith('m:') && usual[id]) th.append(el('span', 'per', usual[id]));
+      htr.append(th);
+    });
     thead.append(g1, htr);
 
     const val = (c, key) => {
@@ -146,20 +161,27 @@
     list.forEach((c) => {
       const tr = el('tr');
       if (c.code === 'CAN') tr.className = 'picked';
-      const nm = el('td'); const a = el('a', 'linky', c.name); a.href = profile(c.code); a.title = 'Open the country profile'; nm.append(a); tr.append(nm);
+      const nm = el('td'); const a = el('a', 'linky', c.name); a.href = profile(c.code); a.title = 'See this country’s trends'; nm.append(a); tr.append(nm);
       TABLE_METRICS.forEach((id) => {
         const r = c.recs && c.recs[id];
         const td = el('td');
         if (!r) { td.append(el('span', 'flat', '—')); tr.append(td); return; }
         const ch = change(r);
-        td.append(el('span', ch && ch.verdict === 'worse' ? 'bad' : ch && ch.verdict === 'better' ? 'good' : '', fmt(r)), el('span', 'per', (r.mode === 'stale' ? 'last known · ' : '') + r.period));
+        td.append(el('span', ch && ch.verdict === 'worse' ? 'bad' : ch && ch.verdict === 'better' ? 'good' : '', fmt(r)));
+        const odd = r.period !== usual[id];
+        if (r.mode === 'stale') td.firstChild.textContent += '†';
+        if (odd) td.append(el('span', 'per', r.period));
         td.title = `${r.label} · ${r.period}${ch ? ` · ${ch.v > 0 ? '+' : ''}${ch.v} pts vs ${ch.against} (${ch.verdict})` : ''} · ${r.source}`;
         tr.append(td);
       });
       if (S.budget) {
         const b = budgetLatest(c);
-        BUDGET_COLS.forEach(([k], i) => { const td = el('td', i === 0 ? 'start' : null, b ? pct1(b[k]) : '—'); if (!b) td.className = (td.className + ' flat').trim(); tr.append(td); });
-        tr.append(el('td', 'flat', b ? String(b.year) : ''));
+        BUDGET_COLS.forEach(([k], i) => {
+          const td = el('td', i === 0 ? 'start' : null, b ? pct1(b[k]) : '—');
+          if (!b) td.className = (td.className + ' flat').trim();
+          else if (b.year !== usualYear) td.append(el('span', 'per', String(b.year)));
+          tr.append(td);
+        });
       }
       tbody.append(tr);
     });
@@ -203,7 +225,7 @@
         .on('pointermove', (ev) => {
           const nodes = [el('b', null, `${r.name} · ${r.year}`)];
           PARTS.forEach(([l, k], j) => { const d = el('div'); const sw = el('span', 'swatch-sq'); sw.style.background = col(j); d.append(sw, `${l}: ${pct1(r[k])}`); nodes.push(d); });
-          nodes.push(el('div', 'small', `Left after the four essentials: ${pct1(r.left)}`), el('div', 'small', 'Tap to open the country profile'));
+          nodes.push(el('div', 'small', `Left after the four essentials: ${pct1(r.left)}`), el('div', 'small', 'Tap to see its trends over time'));
           showTip(ev, nodes);
         })
         .on('pointerleave', hideTip)
@@ -219,6 +241,18 @@
   $('#b-sort').addEventListener('change', (e) => { S.bsort = e.target.value; renderBudget(); });
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) < 30 || !S.idx) return; lastW = window.innerWidth; renderRank(); renderBudget(); });
+
+  function renderStatus(st) {
+    const box = $('#status');
+    if (!box || !st || !st.problems || !st.problems.length) return;
+    const div = el('div', 'problems');
+    div.append(el('b', null, 'Feeds that need attention'), el('p', 'small', 'Figures from these feeds show their last known value, marked “last known”, until the publisher answers again.'));
+    const ul = el('ul', 'plain');
+    st.problems.forEach((p) => ul.append(el('li', null, p.indicator.replace('All countries/', 'Other countries: ') + ' (the publisher refused the request)')));
+    div.append(ul); box.replaceChildren(div);
+  }
+  if (location.hash === '#about') requestAnimationFrame(() => document.getElementById('sources').scrollIntoView());
+  load('data/status.json').then(renderStatus).catch(() => {});
 
   Promise.all([load('data/latest.json'), load('data/budget_world.json').catch(() => null)]).then(([latest, budget]) => {
     S.latest = latest; S.budget = budget;
