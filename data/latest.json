@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T01:58:47.255Z",
+ "generated": "2026-12-31T21:23:15.231Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -628,7 +628,7 @@
       "value": 2.5
      },
      {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "value": 2.75
      }
     ],
@@ -1582,7 +1582,7 @@
       "value": 3.88
      },
      {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "value": 4.13
      }
     ],
@@ -1593,12 +1593,12 @@
     "pillar": "Housing and rates",
     "unit": "%",
     "better": "down",
-    "value": 7.21,
+    "value": 7.25,
     "display": null,
-    "period": "Dec 24, 2026",
-    "date": "2026-12-24",
-    "prior_value": 7.15,
-    "prior_period": "Dec 17, 2026",
+    "period": "Dec 31, 2026",
+    "date": "2026-12-31",
+    "prior_value": 7.21,
+    "prior_period": "Dec 24, 2026",
     "yoy_pct": null,
     "source": "Freddie Mac PMMS (via FRED)",
     "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
@@ -1700,8 +1700,8 @@
       "value": 7.21
      },
      {
-      "date": "2026-12-24",
-      "value": 7.21
+      "date": "2026-12-31",
+      "value": 7.25
      }
     ],
     "mode": "auto"
@@ -2512,7 +2512,7 @@
       "value": 97.65
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Austria": {
@@ -3006,7 +3006,7 @@
       "value": 98.4
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Belgium": {
@@ -3656,7 +3656,7 @@
       "value": 98.04
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Brazil": {
@@ -3968,7 +3968,7 @@
       "value": 99.44
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Bulgaria": {
@@ -4958,7 +4958,7 @@
       "value": 95.85
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "China": {
@@ -5388,7 +5388,7 @@
       "value": 95.44
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Colombia": {
@@ -6050,7 +6050,7 @@
       "value": 100.65
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Costa Rica": {
@@ -6626,7 +6626,7 @@
       "value": 103.75
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Croatia": {
@@ -7804,7 +7804,7 @@
       "value": 100.88
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Denmark": {
@@ -8454,7 +8454,7 @@
       "value": 97.65
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Estonia": {
@@ -9104,7 +9104,7 @@
       "value": 95.31
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Euro area": {
@@ -9566,7 +9566,7 @@
       "value": 97.99
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "European Union": {
@@ -10634,7 +10634,7 @@
       "value": 97.14
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "France": {
@@ -11280,7 +11280,7 @@
       "value": 97.05
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Germany": {
@@ -11942,7 +11942,7 @@
       "value": 98.83
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Greece": {
@@ -12482,7 +12482,7 @@
       "value": 97.85
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Hungary": {
@@ -13132,7 +13132,7 @@
       "value": 102.29
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Iceland": {
@@ -13858,7 +13858,7 @@
       "value": 100
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Indonesia": {
@@ -14170,7 +14170,7 @@
       "value": 100.93
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Ireland": {
@@ -14824,7 +14824,7 @@
       "value": 97.8
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Israel": {
@@ -15486,7 +15486,7 @@
       "value": 100.19
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Italy": {
@@ -16026,7 +16026,7 @@
       "value": 97.33
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Japan": {
@@ -16676,7 +16676,7 @@
       "value": 98.37
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Latvia": {
@@ -17330,7 +17330,7 @@
       "value": 101.36
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Lithuania": {
@@ -17984,7 +17984,7 @@
       "value": 101.05
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Luxembourg": {
@@ -18634,7 +18634,7 @@
       "value": 99.88
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Mexico": {
@@ -19288,7 +19288,7 @@
       "value": 102.97
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Netherlands": {
@@ -19938,7 +19938,7 @@
       "value": 98.59
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "New Zealand": {
@@ -20368,7 +20368,7 @@
       "value": 97.92
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Norway": {
@@ -21270,7 +21270,7 @@
       "value": 100.08
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Portugal": {
@@ -21920,7 +21920,7 @@
       "value": 97.87
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Romania": {
@@ -22770,7 +22770,7 @@
       "value": 99.75
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Slovenia": {
@@ -23420,7 +23420,7 @@
       "value": 99.44
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "South Africa": {
@@ -23882,7 +23882,7 @@
       "value": 98.39
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "South Korea": {
@@ -24544,7 +24544,7 @@
       "value": 100.4
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Spain": {
@@ -25194,7 +25194,7 @@
       "value": 99.64
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Sweden": {
@@ -25844,7 +25844,7 @@
       "value": 98.32
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Switzerland": {
@@ -26438,7 +26438,7 @@
       "value": 97.69
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "Türkiye": {
@@ -27088,7 +27088,7 @@
       "value": 99.57
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   },
   "United Kingdom": {
@@ -27754,7 +27754,7 @@
       "value": 98.35
      }
     ],
-    "mode": "stale"
+    "mode": "auto"
    }
   }
  },
