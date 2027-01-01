@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T02:11:29.554Z",
+ "generated": "2027-01-01T21:41:45.085Z",
  "countries": {
   "Canada": {
    "cpi": {
@@ -1486,10 +1486,6 @@
     "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "history": [
      {
-      "date": "2024-12-31",
-      "value": 4.38
-     },
-     {
       "date": "2025-01-31",
       "value": 4.38
      },
@@ -1583,6 +1579,10 @@
      },
      {
       "date": "2026-12-31",
+      "value": 4.13
+     },
+     {
+      "date": "2027-01-01",
       "value": 4.13
      }
     ],
